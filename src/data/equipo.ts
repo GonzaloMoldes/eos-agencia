@@ -35,7 +35,7 @@ export const EQUIPO: Persona[] = [
     perfil: 'Proyectos y automatización',
     iniciales: 'GM',
     cargo: 'Cofundador · Desarrollo de proyectos',
-    sede: 'A Coruña',
+    sede: '',
     // Sacadas de sus certificaciones. COMPLETAR si quiere otras.
     especialidades: ['Inbound marketing', 'Email marketing', 'Automatización con IA', 'Gestión de proyectos'],
     bio: '', // COMPLETAR: dos o tres líneas de trayectoria (vacío = no se muestra)
@@ -59,7 +59,7 @@ export const EQUIPO: Persona[] = [
     perfil: 'SEO y captación',
     iniciales: 'AV',
     cargo: 'Cofundadora · Adquisición y generación de leads',
-    sede: 'Valencia',
+    sede: '',
     especialidades: ['SEO', 'SEO para ecommerce', 'GEO', 'Paid Media', 'Lead Generation'],
     bio: '', // COMPLETAR: dos o tres líneas de trayectoria (vacío = no se muestra)
     linkedin: 'https://www.linkedin.com/in/anamariavaduva/',

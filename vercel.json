@@ -12,6 +12,11 @@
       ],
       "destination": "https://www.eosstudio.es/:path*",
       "permanent": true
+    },
+    {
+      "source": "/servicios/seo-geo-valencia/",
+      "destination": "/servicios/seo-geo/",
+      "permanent": true
     }
   ],
   "headers": [

@@ -1,6 +1,6 @@
 // Todas las páginas de servicio con copy. Para publicar una nueva: crear su
 // fichero aquí, añadirla a esta lista y poner `publicado: true` en servicios.ts.
-import { pagina as seoGeoValencia } from './seo-geo-valencia';
+import { pagina as seoGeo } from './seo-geo';
 import { pagina as seoEcommerce } from './seo-ecommerce';
 import { pagina as seoLocal } from './seo-local';
 import { pagina as seoYoutube } from './seo-youtube';
@@ -9,7 +9,7 @@ import { pagina as marketingAutomation } from './marketing-automation';
 import { pagina as consultoriaCrm } from './consultoria-crm';
 import { SERVICIOS } from '../servicios';
 
-export const PAGINAS = [seoGeoValencia, seoEcommerce, seoLocal, seoYoutube, autoridadDigital, marketingAutomation, consultoriaCrm];
+export const PAGINAS = [seoGeo, seoEcommerce, seoLocal, seoYoutube, autoridadDigital, marketingAutomation, consultoriaCrm];
 
 // Guarda: cada página debe estar en el catálogo y marcada como publicada, y al
 // revés. Así el menú, el hub y el sitemap no pueden desincronizarse.

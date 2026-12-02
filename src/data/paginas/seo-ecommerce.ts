@@ -2,7 +2,7 @@
 // Palabra clave: SEO para ecommerce / SEO tiendas online / GEO ecommerce.
 // Los planes y la auditoría se leen de la página de SEO y GEO (un solo sitio para los precios).
 import type { Bloque, PaginaServicio } from '../tipos';
-import { pagina as seoGeo } from './seo-geo-valencia';
+import { pagina as seoGeo } from './seo-geo';
 
 const planes = seoGeo.bloques.find((b) => b.tipo === 'planes') as Extract<Bloque, { tipo: 'planes' }>;
 const extras = seoGeo.bloques.find((b) => b.tipo === 'extras') as Extract<Bloque, { tipo: 'extras' }>;

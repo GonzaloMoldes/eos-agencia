@@ -14,7 +14,7 @@ Esta es la lista que usamos para revisar una ficha. Ve marcando.
 ## 1. Lo básico, bien hecho
 
 - [ ] **La ficha está verificada** y la gestionas tú (o tu empresa), no un antiguo proveedor.
-- [ ] **El nombre es el nombre real del negocio**, el mismo que aparece en tu fachada. Añadir palabras clave al nombre («Clínica Dental Pérez – Implantes Valencia») va contra las normas de Google y puede provocar la suspensión de la ficha.
+- [ ] **El nombre es el nombre real del negocio**, el mismo que aparece en tu fachada. Añadir palabras clave al nombre («Clínica Dental Pérez – Implantes Madrid») va contra las normas de Google y puede provocar la suspensión de la ficha.
 - [ ] **La dirección es correcta** o, si atiendes a domicilio sin recibir clientes, has configurado un **área de servicio** y ocultado la dirección.
 - [ ] **El teléfono** es uno que se contesta y es el mismo que en tu web.
 - [ ] **La web** enlaza a la página más relevante (la de tu sede o tu servicio principal), no siempre a la portada.

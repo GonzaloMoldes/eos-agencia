@@ -1,17 +1,16 @@
 // Copy: «SEO Local Copys» (documento de estructura).
-// Ojo con la canibalización: esta página apunta a «SEO local en Valencia»
-// (Google Maps, ficha de empresa, reseñas). /servicios/seo-geo-valencia/ debe ir a
-// «agencia SEO Valencia» / posicionamiento web + IA. Ver docs/PLAN_ESTRUCTURA_WEB.md.
+// Ojo con la canibalización: esta página apunta a «SEO local» (Google Maps, ficha de
+// empresa, reseñas). /servicios/seo-geo/ va a «agencia SEO» / posicionamiento web + IA.
 import type { PaginaServicio } from '../tipos';
 
 export const pagina: PaginaServicio = {
   slug: 'seo-local',
-  title: 'SEO Local en Valencia | Más visibilidad para tu negocio',
-  description: 'Mejora la presencia de tu negocio en Google y Google Maps. SEO local en Valencia con servicios claros, acciones a medida y sin permanencia.',
+  title: 'SEO Local | Más visibilidad para tu negocio en tu zona',
+  description: 'Mejora la presencia de tu negocio en Google y Google Maps. SEO local con servicios claros, acciones a medida y sin permanencia.',
   escena: 'seo-local',
   precioDesde: 190,
   hero: {
-    h1: 'SEO local en Valencia para que <em>más clientes encuentren</em> tu negocio',
+    h1: 'SEO local para que <em>más clientes encuentren</em> tu negocio',
     intro: [
       'Te ayudamos a mejorar tu presencia en las búsquedas locales y en Google Maps con acciones de SEO adaptadas a tu empresa y a la zona donde trabajas.',
       'Cuéntanos qué haces y en qué zonas trabajas. Te recomendaremos por dónde empezar.',
@@ -62,7 +61,7 @@ export const pagina: PaginaServicio = {
           incluye: [
             'Optimización completa de la ficha de Google Business Profile.',
             'Estrategia de reseñas: plantillas de respuesta y captación.',
-            'Optimización de la web para búsquedas locales («fontanero en Valencia»).',
+            'Optimización de la web para búsquedas locales («fontanero cerca de mí»).',
             'Seguimiento de posiciones en el mapa local.',
             'Informe de resultados.',
           ],
@@ -105,7 +104,7 @@ export const pagina: PaginaServicio = {
       { p: '¿Qué es el SEO local?', r: 'Es la optimización de la presencia digital de un negocio para búsquedas relacionadas con una ubicación o un área de servicio. Puede incluir la web, la ficha de Google Business Profile, la información del negocio y contenidos locales.' },
       { p: '¿El SEO local sirve para mi empresa?', r: 'Puede ser útil si tus clientes buscan tus servicios en una zona concreta, si tienes un establecimiento que recibe público o si trabajas en un área geográfica definida. La estrategia depende de tu tipo de negocio y de cómo prestas tus servicios.' },
       { p: '¿Qué diferencia hay entre SEO local y SEO tradicional?', r: 'El SEO local prioriza la relación entre el negocio, sus servicios y una ubicación o zona de actividad. El SEO también trabaja búsquedas nacionales o temáticas sin intención geográfica explícita. Ambos enfoques se pueden combinar.' },
-      { p: '¿Necesito tener un local físico en Valencia?', r: 'No siempre. Algunos negocios reciben clientes en una dirección física; otros dan servicio en casa del cliente o en un área determinada. La información de tu ficha debe representar cómo funciona tu negocio y ajustarse a las normas de Google.' },
+      { p: '¿Necesito tener un local físico?', r: 'No siempre. Algunos negocios reciben clientes en una dirección física; otros dan servicio en casa del cliente o en un área determinada. La información de tu ficha debe representar cómo funciona tu negocio y ajustarse a las normas de Google.' },
       { p: '¿Cuánto cuesta el SEO local?', r: 'El plan SEO Local Start cuesta 240 € de pago único y el seguimiento continuo SEO Local Active, 190 € al mes sin permanencia.' },
     ],
   },

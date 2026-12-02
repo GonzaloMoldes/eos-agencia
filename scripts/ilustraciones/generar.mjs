@@ -51,8 +51,8 @@ const ESCENAS = {
     A.bocadillo({ x: 410, y: 80, texto: ['Por lo que', 'más te urja'], i: 1, suave: true, cola: 'der' }),
   ),
 
-  // SEO y GEO en Valencia: la web sube entre columnas y la IA la cita.
-  'seo-geo-valencia': () => svg(
+  // SEO y GEO: la web sube entre columnas y la IA la cita.
+  'seo-geo': () => svg(
     'Ilustración: una estratega señala columnas griegas que crecen con la aurora detrás, mientras un empresario con portátil ve su web citada por la inteligencia artificial',
     fondo(1) +
     A.aurora(330, 470, 100) +

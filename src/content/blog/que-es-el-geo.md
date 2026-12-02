@@ -7,7 +7,7 @@ etiquetas: ["GEO", "SEO", "IA", "autoridad digital"]
 servicio: autoridad-digital
 ---
 
-Cada vez más personas no buscan en Google: preguntan a un asistente de inteligencia artificial. «¿Qué agencia de SEO me recomiendas en Valencia?», «¿Qué CRM va bien para una pyme?». La respuesta ya no es una lista de diez enlaces, sino un párrafo que nombra dos o tres marcas. Si la tuya no está ahí, para esa persona no existe.
+Cada vez más personas no buscan en Google: preguntan a un asistente de inteligencia artificial. «¿Qué agencia de SEO me recomiendas?», «¿Qué CRM va bien para una pyme?». La respuesta ya no es una lista de diez enlaces, sino un párrafo que nombra dos o tres marcas. Si la tuya no está ahí, para esa persona no existe.
 
 El **GEO** (*Generative Engine Optimization*) es el trabajo para que eso cambie: que los motores de IA entiendan tu marca, se fíen de ella y la mencionen cuando alguien pregunta por lo que haces.
 

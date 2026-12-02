@@ -50,7 +50,7 @@ export interface Landing {
 export const LANDINGS: Landing[] = [
   {
     slug: 'posicionamiento-seo-geo',
-    servicio: 'seo-geo-valencia',
+    servicio: 'seo-geo',
     title: 'Agencia SEO y GEO | Te decimos qué le pasa a tu web · EOS Studio',
     description: 'Posicionamiento en Google y en las respuestas de la IA con método de gran marca. Precios publicados, informe mensual y sin permanencia. Dinos tu web y te decimos qué le pasa.',
     hero: {

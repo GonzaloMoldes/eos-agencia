@@ -1,6 +1,6 @@
 # EOS Studio — web
 
-Web de EOS Studio, agencia de SEO, GEO y marketing digital en Valencia. Astro 7 + Vercel, mismo montaje que gmvsolutions.es.
+Web de EOS Studio, agencia de SEO, GEO y marketing digital. Astro 7 + Vercel, mismo montaje que gmvsolutions.es.
 
 ## Comandos
 
