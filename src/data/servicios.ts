@@ -39,6 +39,7 @@ export const SERVICIOS: Servicio[] = [
   { slug: 'seo-local', nombre: 'SEO local', resumen: 'Google Business Profile, reseñas y búsquedas «cerca de mí» en tu zona.', categoria: 'posicionamiento', publicado: true },
   { slug: 'seo-ecommerce', nombre: 'SEO y GEO para ecommerce', resumen: 'Categorías y fichas de producto en Google y en las respuestas de la IA.', categoria: 'posicionamiento', publicado: true },
   { slug: 'seo-youtube', nombre: 'SEO para YouTube', resumen: 'Canal y vídeos optimizados para el segundo buscador del mundo.', categoria: 'posicionamiento', publicado: true },
+  { slug: 'publicidad-digital', nombre: 'Publicidad digital', resumen: 'Campañas en Google, Meta y LinkedIn medidas desde el primer euro.', categoria: 'posicionamiento', publicado: true },
   { slug: 'seo-pinterest', nombre: 'SEO para Pinterest', resumen: 'Pines y tableros que captan tráfico durante meses.', categoria: 'posicionamiento', publicado: false },
   { slug: 'chatgpt-ads', nombre: 'ChatGPT Ads', resumen: 'Publicidad en asistentes de IA, medida desde el primer euro.', categoria: 'posicionamiento', publicado: false },
   { slug: 'seo-marca-blanca', nombre: 'SEO en marca blanca', resumen: 'Ejecutamos el SEO de tus clientes con tu marca, no la nuestra.', categoria: 'posicionamiento', publicado: false },
@@ -46,6 +47,7 @@ export const SERVICIOS: Servicio[] = [
   { slug: 'marketing-contenidos', nombre: 'Marketing de contenidos', resumen: 'Ecosistemas de contenido que responden a tu cliente en cada fase.', categoria: 'autoridad', publicado: false },
   { slug: 'marketing-automation', nombre: 'Marketing automation', resumen: 'Email, SMS, push y WhatsApp conectados en flujos que convierten.', categoria: 'ventas', publicado: true },
   { slug: 'consultoria-crm', nombre: 'Consultoría CRM', resumen: 'Pipeline, seguimiento y reporting para vender con método.', categoria: 'ventas', publicado: true },
+  { slug: 'herramientas-a-medida', nombre: 'Herramientas a medida', resumen: 'Pequeños desarrollos que conectan tus herramientas y ahorran horas a tu equipo.', categoria: 'ventas', publicado: true },
 ];
 
 export const urlServicio = (slug: string) => `/servicios/${slug}/`;

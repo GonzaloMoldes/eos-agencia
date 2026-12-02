@@ -7,9 +7,11 @@ import { pagina as seoYoutube } from './seo-youtube';
 import { pagina as autoridadDigital } from './autoridad-digital';
 import { pagina as marketingAutomation } from './marketing-automation';
 import { pagina as consultoriaCrm } from './consultoria-crm';
+import { pagina as publicidadDigital } from './publicidad-digital';
+import { pagina as herramientasAMedida } from './herramientas-a-medida';
 import { SERVICIOS } from '../servicios';
 
-export const PAGINAS = [seoGeo, seoEcommerce, seoLocal, seoYoutube, autoridadDigital, marketingAutomation, consultoriaCrm];
+export const PAGINAS = [seoGeo, seoEcommerce, seoLocal, seoYoutube, publicidadDigital, autoridadDigital, marketingAutomation, consultoriaCrm, herramientasAMedida];
 
 // Guarda: cada página debe estar en el catálogo y marcada como publicada, y al
 // revés. Así el menú, el hub y el sitemap no pueden desincronizarse.

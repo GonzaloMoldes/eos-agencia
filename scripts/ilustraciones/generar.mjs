@@ -155,6 +155,41 @@ const ESCENAS = {
     A.bocadillo({ x: 470, y: 60, texto: ['¿Y la siguiente?'], i: 1, suave: true, cola: 'der' }),
   ),
 
+  // Publicidad digital: cada euro invertido se convierte en columnas que crecen.
+  'publicidad-digital': () => svg(
+    'Ilustración: una estratega lanza campañas desde su tablet; las monedas viajan hasta columnas griegas que crecen mientras un cliente celebra los nuevos contactos',
+    fondo() +
+    A.aurora(420, 470, 95) +
+    A.suelo(360, 486, 660) +
+    A.flecha('M200 300C260 220 320 200 360 230', 'esc-flujo') +
+    A.moneda(250, 250, '€', 0) + A.moneda(320, 205, '€', 1) +
+    A.columna(380, 470, 110, 38, 'esc-crece') + A.columna(446, 470, 165, 38, 'esc-crece esc-c2') + A.columna(512, 470, 225, 38, 'esc-crece esc-c3') +
+    A.nodo(446, 150, 'persona', '#F07A45', 2) + A.destello(560, 120, 0.7, 1) +
+    personaje(AU, { x: 140, y: 486, mira: 1, brazoDel: 'sostiene', brazoTra: 'cadera', respira: 0,
+      accesorio: ({ mano }) => A.tablet(mano[0] - 4, mano[1] - 20, 0.85, 'grafico') }) +
+    personaje(leo, { x: 630, y: 488, mira: -1, brazoDel: 'saluda', brazoTra: 'reposo', escala: 0.86, respira: 0.8 }) +
+    A.bocadillo({ x: 40, y: 60, texto: ['Cada euro,', 'medido'], i: 0, icono: 'check' }) +
+    A.bocadillo({ x: 480, y: 40, texto: ['+ contactos'], i: 1, suave: true, cola: 'der' }),
+  ),
+
+  // Herramientas a medida: una pieza nueva que conecta lo que ya usa el cliente.
+  'herramientas-a-medida': () => svg(
+    'Ilustración: una desarrolladora en su portátil construye una pequeña herramienta que conecta el correo, el móvil y el equipo del cliente, que lo revisa satisfecho en su tablet',
+    fondo(1) +
+    A.suelo(360, 486, 660) +
+    A.flecha('M300 300C340 240 380 200 430 200', 'esc-flujo') +
+    A.flecha('M430 200C480 200 500 150 550 150', 'esc-flujo') +
+    A.flecha('M430 200C480 200 500 260 550 260', 'esc-flujo') +
+    A.nodo(300, 300, 'sobre', '#F07A45', 0) + A.nodo(430, 200, 'check', '#2D3E8C', 1) +
+    A.nodo(550, 150, 'movil', '#E7A93A', 2) + A.nodo(550, 260, 'persona', '#FFFFFF', 3) +
+    personaje(dafne, { x: 115, y: 486, mira: 1, brazoDel: 'teclea', brazoTra: 'teclea', respira: 0 }) +
+    A.mesaAlta(196, 486, 1) + A.portatil(190, 382, 0.9, -1) + A.taza(240, 380, 1) +
+    personaje(teo, { x: 640, y: 486, mira: -1, brazoDel: 'sostiene', brazoTra: 'reposo', escala: 0.86, respira: 0.7,
+      accesorio: ({ mano }) => A.tablet(mano[0] - 4, mano[1] - 20, 0.8, 'estrellas') }) +
+    A.bocadillo({ x: 30, y: 60, texto: ['Hecho a', 'tu medida'], i: 0 }) +
+    A.bocadillo({ x: 470, y: 40, texto: ['Una tarea', 'menos'], i: 1, suave: true, cola: 'der', icono: 'check' }),
+  ),
+
   // 404: el analista busca con el pergamino.
   '404': () => svg(
     'Ilustración: un consultor mira desconcertado un pergamino junto a una columna',
