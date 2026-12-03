@@ -73,6 +73,56 @@ export const EQUIPO: Persona[] = [
   },
 ];
 
+// Perfiles por especialidad: es lo que se muestra mientras EQUIPO_ANONIMO esté
+// activo (una tarjeta por especialidad, con sus certificaciones en lista).
+// Las certificaciones salen de EQUIPO por nombre, para no duplicar datos.
+export interface Perfil {
+  titulo: string;
+  descripcion: string;
+  especialidades: string[];
+  certificaciones: Certificacion[];
+}
+
+const cert = (...nombres: string[]): Certificacion[] =>
+  nombres.map((n) => {
+    const c = EQUIPO.flatMap((p) => p.certificaciones).find((x) => x.nombre === n);
+    if (!c) throw new Error(`Certificación no encontrada en EQUIPO: ${n}`);
+    return c;
+  });
+
+export const PERFILES: Perfil[] = [
+  {
+    titulo: 'SEO y GEO',
+    descripcion: 'Posicionamiento en Google y en las respuestas de la IA, también para tiendas online.',
+    especialidades: ['SEO', 'SEO para ecommerce', 'GEO'],
+    certificaciones: cert('SEO Manager Certification', 'eCommerce SEO Certification'),
+  },
+  {
+    titulo: 'Publicidad y captación',
+    descripcion: 'Campañas de pago y generación de contactos medidas desde el primer euro.',
+    especialidades: ['Paid Media', 'Lead Generation', 'Analítica'],
+    certificaciones: cert('Google Analytics', 'Social Media Marketing'),
+  },
+  {
+    titulo: 'Email e inbound marketing',
+    descripcion: 'Comunicaciones que acompañan a cada contacto hasta que se convierte en cliente.',
+    especialidades: ['Inbound marketing', 'Email marketing', 'Entregabilidad'],
+    certificaciones: cert('Inbound Marketing', 'Klaviyo Product Certificate', 'Deliverability Certificate'),
+  },
+  {
+    titulo: 'Automatización e IA',
+    descripcion: 'Flujos, integraciones y asistentes con IA que quitan trabajo manual al equipo.',
+    especialidades: ['Automatización con IA', 'Integraciones', 'Herramientas a medida'],
+    certificaciones: cert('Prompt Engineering for ChatGPT', 'ChatGPT + Zapier: Automate Email Replies with AI', 'ChatGPT + Zapier: Easy Inbox Intelligence'),
+  },
+  {
+    titulo: 'Proyectos y datos',
+    descripcion: 'Planificación, coordinación y cuadros de mando para que cada proyecto llegue a término.',
+    especialidades: ['Gestión de proyectos', 'Reporting', 'Power BI'],
+    certificaciones: cert('Project Management: Initiation, Planning, Execution, Agile y Capstone', 'Microsoft Certified: Power BI Data'),
+  },
+];
+
 // Resumen de certificaciones por emisor, para la franja de la home y de
 // Sobre nosotros. El detalle completo sale de EQUIPO. Para mostrar el sello
 // oficial: dejar la imagen en public/certificaciones/ y poner el archivo en `logo`.
