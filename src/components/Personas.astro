@@ -23,7 +23,7 @@ const { compacto = false } = Astro.props;
             <p class="certs-titulo">Certificaciones</p>
             <ul>
               {p.certificaciones.map((c) => (
-                <li><strong>{c.nombre}</strong><span>{c.emisor} · {c.fecha}{c.vence ? `–${c.vence}` : ''}</span></li>
+                <li><strong>{c.nombre}</strong><span>{c.emisor}</span></li>
               ))}
             </ul>
           </div>
@@ -53,7 +53,7 @@ const { compacto = false } = Astro.props;
             <p class="certs-titulo">Certificaciones</p>
             <ul>
               {p.certificaciones.map((c) => (
-                <li><strong>{c.nombre}</strong><span>{c.emisor} · {c.fecha}{c.vence ? `–${c.vence}` : ''}</span></li>
+                <li><strong>{c.nombre}</strong><span>{c.emisor}</span></li>
               ))}
             </ul>
           </div>
