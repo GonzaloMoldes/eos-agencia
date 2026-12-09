@@ -20,7 +20,7 @@ export const SITIO = {
 
   // Google Analytics 4. Solo se carga si la persona acepta las cookies de
   // analítica (banner en src/components/Cookies.astro). Vacío = sin analítica.
-  ga4: 'G-B5NKN1BHDN',
+  ga4: 'G-RGFEYZ1SY8',
 
   // Google Ads: ID de conversión («AW-XXXXXXXXX», en Google Ads → Herramientas →
   // Conversiones). Vacío = no se carga. Las conversiones pueden importarse
