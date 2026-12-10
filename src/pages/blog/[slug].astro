@@ -7,6 +7,7 @@ import { EQUIPO, EQUIPO_ANONIMO } from '../../data/equipo';
 import { SERVICIOS, urlServicio } from '../../data/servicios';
 import { BASE_URL } from '../../lib/seo';
 import DescargaRecurso from '../../components/DescargaRecurso.astro';
+import CtaTest from '../../components/CtaTest.astro';
 import Faq from '../../components/Faq.astro';
 import { recurso as buscarRecurso } from '../../data/recursos';
 
@@ -53,6 +54,7 @@ const schema = {
         {d.actualizado && <>{' · actualizado el '}<time datetime={d.actualizado.toISOString()}>{fechaLarga(d.actualizado)}</time></>}
         {` · ${minutosLectura(entrada.body)} min de lectura`}
       </p>
+      {d.herramienta && <p><a class="btn btn--aurora" href="/test-visibilidad-ia/">Comprueba tu web gratis <span class="flecha">→</span></a></p>}
       {rec && <p><a class="btn btn--aurora" href="#descarga">Descarga gratis: {rec.titulo} <span class="flecha">→</span></a></p>}
     </div>
   </section>
@@ -67,6 +69,7 @@ const schema = {
       )}
       <article class="prosa-larga">
         <Content />
+        {d.herramienta === 'visibilidad-ia' && <CtaTest />}
         {rec && <DescargaRecurso recurso={rec} />}
       </article>
     </div>
@@ -99,6 +102,8 @@ const schema = {
   .articulo-meta{font-size:.92rem;color:var(--tinta-3);}
   .articulo-meta a{color:var(--tinta);}
   .articulo{display:grid;grid-template-columns:240px minmax(0,720px);gap:56px;align-items:start;}
+  /* Sin índice (menos de tres apartados) el texto ocupa todo el ancho, no la columna estrecha. */
+  .articulo > article:only-child{grid-column:1/-1;}
   @media (max-width:980px){ .articulo{grid-template-columns:1fr;gap:24px;} }
   .indice{position:sticky;top:110px;font-size:.92rem;border-left:2px solid var(--terracota);padding-left:18px;}
   .indice p{font-family:var(--etiqueta);letter-spacing:.1em;color:var(--terracota);margin-bottom:10px;}

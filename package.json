@@ -8,10 +8,16 @@
     "ilustraciones": "node scripts/ilustraciones/generar.mjs",
     "build": "node scripts/ilustraciones/generar.mjs && astro build",
     "preview": "astro preview",
-    "og": "node scripts/og/generar.cjs"
+    "og": "node scripts/og/generar.cjs",
+    "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "@astrojs/vercel": "^11.0.5",
-    "astro": "^7.1.6"
+    "astro": "^7.1.6",
+    "htmlparser2": "^12.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.15"
   }
 }

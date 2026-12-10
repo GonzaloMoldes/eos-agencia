@@ -93,6 +93,17 @@ borrador: false              # true = solo se ve en local
 ---
 ```
 
+## Test de visibilidad en la IA
+
+`/test-visibilidad-ia/` comprueba la portada de cualquier web y resume qué impide que la IA la lea, la entienda o la cite. El resumen se ve sin dejar datos; las soluciones se envían por correo a cambio de nombre y correo, y el equipo recibe el lead.
+
+- Comprobaciones y textos: `src/lib/visibilidad/analizar.ts` (con las fuentes de cada criterio). Pruebas: `npm test`.
+- Es una página oculta: lleva `noindex` y no está en el menú, el sitemap ni `llms.txt`. Quien tenga el enlace puede entrar.
+- Para llevar a ella desde un artículo: `herramienta: visibilidad-ia` en su cabecera. Pone un botón arriba y un recuadro al final.
+- Usa las mismas variables de entorno que los formularios (`RESEND_API_KEY`…). No llama a ninguna IA: no tiene coste por uso.
+- Límite por IP: 12 análisis cada 10 minutos, por instancia. Conviene añadir en Vercel → Firewall una regla de límite para `/api/visibilidad/`.
+- Eventos de GA4: `test_visibilidad` (`resultado`, `bien`) y `generate_lead` con `form_tipo: test_visibilidad`.
+
 ## Google Analytics 4
 
 - ID en `src/data/sitio.ts` (`ga4: 'G-RGFEYZ1SY8'`). Vacío = sin analítica.

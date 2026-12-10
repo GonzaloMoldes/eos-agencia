@@ -1,0 +1,62 @@
+---
+// Página oculta: se llega desde el CTA de un artículo («herramienta: visibilidad-ia»
+// en su cabecera). Lleva noindex y no está en el menú, el sitemap ni llms.txt. No se
+// bloquea en robots.txt: ahí se vería la dirección y Google no podría leer el noindex.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AuroraFondo from '../components/AuroraFondo.astro';
+import TestVisibilidad from '../components/TestVisibilidad.astro';
+import Faq from '../components/Faq.astro';
+import { BASE_URL } from '../lib/seo';
+
+const miramos = [
+  { t: 'Si la IA puede entrar', d: 'Órdenes de robots.txt, cortafuegos, «noindex» y límites que impiden leer o citar tu web.' },
+  { t: 'Si entiende quién eres', d: 'Texto que se lee sin JavaScript, título, descripción, titular y datos estructurados de empresa.' },
+  { t: 'Si puede comprobarlo', d: 'Quién hay detrás, datos de contacto y enlaces a tus perfiles oficiales.' },
+  { t: 'Si respondes a lo que se pregunta', d: 'Preguntas frecuentes y contenido propio que una IA pueda citar.' },
+];
+const preguntas = [
+  { p: '¿Por qué mi marca no aparece en ChatGPT o en Gemini?', r: 'Suele ser por una de estas cuatro razones: tu web no deja entrar a sus bots, no explica con claridad qué haces, no hay otras fuentes que hablen de ti o tu competencia responde mejor a lo que se pregunta. Este test comprueba lo que depende de tu web.' },
+  { p: '¿El test me dice si la IA me recomienda?', r: 'No. Comprueba qué hay en tu portada que te ayuda o te frena. Para saber si te recomienda hay que preguntárselo a varios asistentes, varias veces, porque las respuestas cambian. Lo hacemos en el [diagnóstico gratuito](/diagnostico/).' },
+  { p: 'Si lo arreglo todo, ¿saldré en la IA?', r: 'Nadie puede garantizarlo. Quitar los bloqueos es la condición para poder salir; que te recomienden depende también de tu reputación fuera de tu web y de tu competencia.' },
+  { p: '¿Guardáis mi web o mis datos?', r: 'Para ver el resultado no pedimos ningún dato. Si quieres el informe con las soluciones, usamos tu nombre y tu correo para enviártelo. Está explicado en la [política de privacidad](/legal/privacidad/).' },
+];
+const schema = {
+  '@context': 'https://schema.org', '@type': 'WebApplication',
+  name: 'Test de visibilidad en la IA', url: `${BASE_URL}/test-visibilidad-ia/`,
+  applicationCategory: 'BusinessApplication', operatingSystem: 'Web', inLanguage: 'es',
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
+  provider: { '@id': `${BASE_URL}/#organization` },
+};
+---
+<BaseLayout
+  title="Test: ¿por qué mi marca no aparece en la IA? | EOS Studio"
+  description="Escribe tu web y descubre gratis qué impide que ChatGPT, Gemini, Claude o Perplexity lean, entiendan y citen tu marca. Resultado al momento, sin registro."
+  schema={schema}
+  noindex
+>
+  <section class="hero contenedor hero--simple">
+    <AuroraFondo />
+    <div class="hero-texto">
+      <span class="eyebrow"><span class="letra letra--sin">✦</span>Test gratuito</span>
+      <h1>¿Por qué tu marca <em>no aparece en la IA</em>?</h1>
+      <p class="lead">Escribe tu web. Entramos como lo haría un bot de ChatGPT, Claude o Perplexity y te decimos qué te está frenando.</p>
+    </div>
+  </section>
+  <section class="seccion seccion--sin-arriba">
+    <div class="contenedor"><TestVisibilidad /></div>
+  </section>
+  <section class="seccion seccion--piedra">
+    <div class="contenedor">
+      <div class="cabecera-seccion"><h2>Qué <em>comprobamos</em></h2></div>
+      <div class="miramos">
+        {miramos.map((m) => <div><h3>{m.t}</h3><p>{m.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+  <Faq titulo="Dudas sobre el test" preguntas={preguntas} letra="✦" />
+</BaseLayout>
+<style>
+  .miramos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px 48px;}
+  .miramos div{border-top:1px solid var(--linea-2);padding-top:18px;display:grid;gap:8px;align-content:start;}
+  .miramos p{color:var(--tinta-2);}
+</style>

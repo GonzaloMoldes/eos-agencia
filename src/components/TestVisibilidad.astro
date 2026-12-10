@@ -1,0 +1,341 @@
+---
+// Test «¿Por qué mi marca no aparece en la IA?». Se usa en su
+// página oculta (/test-visibilidad-ia/), a la que llevan los artículos (CtaTest.astro). El análisis lo hace /api/visibilidad/; aquí se pinta con
+// textContent, porque los textos incluyen fragmentos de webs ajenas.
+import { BLOQUES } from '../lib/visibilidad/bloques';
+import { SITIO, whatsappUrl } from '../data/sitio';
+---
+<section class="tv" id="test" aria-labelledby="tv-t">
+  <form class="tv-entrada" novalidate>
+    <h2 id="tv-t">Comprueba tu web</h2>
+    <div class="tv-campo">
+      <label for="tv-web">Dirección de tu web</label>
+      <div class="tv-fila">
+        <input id="tv-web" name="web" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="tuempresa.es" required>
+        <button class="btn btn--aurora" type="submit">Ver por qué no salgo <span class="flecha">→</span></button>
+      </div>
+    </div>
+    <p class="tv-estado" role="status" aria-live="polite">Gratis y sin dejar tus datos. Tarda unos segundos.</p>
+  </form>
+
+  <div class="tv-resultado" hidden tabindex="-1">
+    <div class="tv-cab">
+      <div class="tv-cab-texto">
+        <p class="tv-dominio"></p>
+        <h2 class="tv-titular"></h2>
+        <p class="tv-resumen"></p>
+      </div>
+      <figure class="tv-alba">
+        <svg viewBox="0 0 220 128" aria-hidden="true">
+          <defs>
+            <linearGradient id="tv-sol" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E98C83"/><stop offset=".5" stop-color="#F07A45"/><stop offset="1" stop-color="#E8A33D"/></linearGradient>
+            <clipPath id="tv-cielo"><rect x="0" y="0" width="220" height="112"/></clipPath>
+          </defs>
+          <g clip-path="url(#tv-cielo)"><circle class="tv-sol" cx="110" cy="152" r="38" fill="url(#tv-sol)"/></g>
+          <path d="M6 112H214" stroke="#C8643B" stroke-width="1.5"/>
+        </svg>
+        <figcaption></figcaption>
+      </figure>
+    </div>
+
+    <div class="tv-causas">
+      <h3>Lo primero que miraríamos</h3>
+      <ol></ol>
+    </div>
+
+    <details class="tv-detalle">
+      <summary>Ver todas las comprobaciones <span aria-hidden="true">+</span></summary>
+      <div class="tv-bloques"></div>
+    </details>
+
+    <div class="tv-informe">
+      <form class="tv-lead" novalidate>
+        <h3>Recibe cómo arreglarlo</h3>
+        <p class="tv-lead-sub"></p>
+        <div class="tv-dos">
+          <label><span>Nombre <b aria-hidden="true">*</b></span><input name="nombre" autocomplete="name" required></label>
+          <label><span>Correo <b aria-hidden="true">*</b></span><input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <label class="tv-trampa" aria-hidden="true">No rellenar <input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="tv-casilla"><input type="checkbox" name="consent" required>
+          <span>Acepto la <a href="/legal/privacidad/">política de privacidad</a> y que EOS Studio me envíe el informe por correo. <b aria-hidden="true">*</b></span></label>
+        <label class="tv-casilla"><input type="checkbox" name="novedades" value="Sí">
+          <span>Quiero recibir de vez en cuando consejos de marketing de EOS Studio (opcional; puedo darme de baja cuando quiera).</span></label>
+        <button class="btn btn--aurora" type="submit">Enviarme el informe <span class="flecha">→</span></button>
+        <p class="tv-lead-estado" role="status" aria-live="polite"></p>
+        <p class="tv-lead-error" hidden>No hemos podido enviar el informe. Escríbenos y te lo mandamos: <a href={whatsappUrl('Hola, EOS Studio. He hecho el test de visibilidad en IA y me gustaría recibir el informe.')} target="_blank" rel="noopener">WhatsApp</a> o <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>.</p>
+      </form>
+      <div class="tv-ok" hidden tabindex="-1"><h3>Aquí tienes las soluciones</h3><p></p></div>
+    </div>
+
+    <div class="tv-limites">
+      <h3>Lo que este test no puede ver</h3>
+      <p>Miramos tu portada desde fuera. No le preguntamos a ninguna IA por ti ni sabemos qué dicen de ti otras webs, y eso pesa tanto o más. Puedes comprobarlo tú: copia estas preguntas en ChatGPT, Gemini o Perplexity, en un chat temporal para que no influya tu historial.</p>
+      <ul class="tv-preguntas"></ul>
+      <p><a class="btn btn--linea" href="/diagnostico/">Que lo miréis vosotros, gratis</a></p>
+    </div>
+    <p><button class="tv-otra" type="button">Comprobar otra web</button></p>
+  </div>
+</section>
+
+<script type="application/json" id="tv-bloques-nombres" set:html={JSON.stringify(BLOQUES)} />
+
+<style is:global>
+  .tv{position:relative;z-index:51;background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio);box-shadow:var(--sombra);padding:clamp(22px,4vw,40px);scroll-margin-top:110px;font-size:1rem;line-height:1.6;color:var(--tinta-2);}
+  .prosa-larga .tv{margin:48px 0;}
+  .tv [hidden]{display:none !important;}
+  .tv h2{font-size:clamp(1.9rem,3.6vw,2.8rem);margin:0;color:var(--tinta);}
+  .tv h3{font-size:1.6rem;margin:0;color:var(--tinta);}
+  .tv .btn{text-decoration:none;color:var(--tinta);}
+  .tv-entrada{display:grid;gap:18px;}
+  .tv-campo{display:grid;gap:7px;}
+  .tv-campo label,.tv-dos label{font-size:.9rem;font-weight:500;color:var(--tinta-2);}
+  .tv-fila{display:flex;gap:12px;flex-wrap:wrap;}
+  .tv input:not([type=checkbox]){font:inherit;font-size:1.05rem;color:var(--tinta);padding:13px 16px;border:1px solid var(--linea-2);border-radius:14px;background:#fff;width:100%;min-width:0;}
+  .tv-fila input{flex:1 1 260px;width:auto !important;}
+  .tv input:focus{outline:2px solid var(--aurora);outline-offset:1px;border-color:transparent;}
+  .tv input[aria-invalid=true]{border-color:#B3261E;}
+  .tv input[type=checkbox]{margin-top:3px;width:18px;height:18px;accent-color:var(--aurora);flex:none;}
+  .tv button[disabled]{opacity:.6;cursor:wait;}
+  .tv-estado,.tv-lead-estado{font-size:.92rem;margin:0;min-height:1.5em;}
+  .tv .mal{color:#B3261E;}
+
+  .tv-resultado{display:grid;gap:34px;outline:none;}
+  .tv-resultado > *{min-width:0;}
+  .tv-cab{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:28px;align-items:end;}
+  .tv-cab-texto{display:grid;gap:10px;}
+  .tv-dominio{font-weight:500;color:var(--aurora-ink);margin:0;overflow-wrap:anywhere;}
+  .tv-resumen{font-size:1.08rem;margin:0;}
+  /* El sol sube sobre el horizonte según las comprobaciones que están bien. */
+  .tv-alba{margin:0;text-align:center;}
+  .tv-alba svg{width:100%;height:auto;}
+  .tv-alba figcaption{font-size:.92rem;line-height:1.4;}
+  .tv-alba figcaption strong{display:block;font-family:var(--serif);font-weight:400;font-size:1.9rem;line-height:1.1;color:var(--tinta);font-variant-numeric:lining-nums;}
+  @media (prefers-reduced-motion:no-preference){ .tv-sol{transition:transform 1.4s cubic-bezier(.2,.7,.2,1);} }
+
+  .tv-causas{display:grid;gap:14px;}
+  .tv .tv-causas ol{list-style:none;padding:0;margin:0;counter-reset:c;}
+  .tv .tv-causas li{counter-increment:c;display:grid;gap:4px;margin:0;padding:16px 0 16px 48px;border-top:1px solid var(--linea);position:relative;}
+  .tv-causas li::before{content:counter(c);position:absolute;left:4px;top:12px;font-family:var(--serif);font-size:2rem;line-height:1.1;color:var(--terracota);font-variant-numeric:lining-nums;}
+  .tv-causas li strong,.tv-comp strong{color:var(--tinta);font-weight:600;}
+  .tv-resultado li p,.tv-comp p{margin:0;overflow-wrap:anywhere;}
+
+  .tv-detalle{border-block:1px solid var(--linea);}
+  .tv-detalle summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;padding:16px 0;font-weight:500;color:var(--tinta);}
+  .tv-detalle summary::-webkit-details-marker{display:none;}
+  .tv-detalle summary span{transition:transform .2s;font-size:1.3rem;line-height:1;}
+  .tv-detalle[open] summary span{transform:rotate(45deg);}
+  .tv-bloques{display:grid;gap:30px;padding:8px 0 26px;}
+  .tv-bloques h4{font-size:1.4rem;margin:0 0 4px;color:var(--tinta);}
+  .tv-comp{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 14px;padding:13px 0;border-top:1px solid var(--linea);}
+  .tv-marca{justify-self:start;align-self:start;font-size:.8rem;font-weight:600;line-height:1.5;padding:2px 10px;border-radius:999px;white-space:nowrap;}
+  .tv-marca--ok{background:#E4EFE0;color:#2A5F25;} .tv-marca--aviso{background:#FBEBCB;color:#714A00;}
+  .tv-marca--fallo{background:#F9DEDB;color:#98201A;} .tv-marca--nc{background:var(--piedra);color:var(--tinta-2);}
+  .tv-sol-caja{margin-top:10px;padding:14px 16px;border-radius:14px;background:var(--marmol);display:grid;gap:10px;min-width:0;}
+  .tv pre{margin:0;padding:12px 14px;background:#fff;border:1px solid var(--linea);border-radius:10px;font:.82rem/1.55 var(--mono);color:var(--tinta);white-space:pre-wrap;overflow-wrap:anywhere;}
+
+  .tv-informe{background:linear-gradient(180deg,#F8E6DE,#F4F1EB);border-radius:16px;padding:clamp(18px,3vw,28px);}
+  .tv-lead,.tv-ok{display:grid;gap:14px;outline:none;}
+  .tv-lead p,.tv-ok p{margin:0;}
+  .tv-dos{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .tv-dos label{display:grid;gap:6px;}
+  .tv-lead b{color:var(--aurora-ink);}
+  .tv-casilla{display:flex;align-items:flex-start;gap:10px;font-size:.86rem;line-height:1.5;}
+  .tv-trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+  .tv-lead button{justify-self:start;}
+
+  .tv-limites{display:grid;gap:14px;}
+  .tv-limites p{margin:0;}
+  .tv .tv-preguntas{list-style:none;padding:0;margin:0;}
+  .tv .tv-preguntas li{display:flex;gap:16px;justify-content:space-between;align-items:center;margin:0;padding:12px 0;border-top:1px solid var(--linea);color:var(--tinta);}
+  .tv-preguntas span{min-width:0;overflow-wrap:anywhere;}
+  .tv-preguntas button,.tv-otra{font:inherit;font-size:.9rem;font-weight:500;color:var(--aurora-ink);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;flex:none;}
+  @media (max-width:640px){
+    .tv-cab,.tv-dos{grid-template-columns:1fr;}
+    .tv-alba{justify-self:start;width:190px;margin-top:-20px;}
+    .tv-comp{grid-template-columns:1fr;}
+    .tv-fila .btn{width:100%;justify-content:space-between;}
+  }
+</style>
+
+<script>
+  type Comp = { id: string; bloque: string; titulo: string; estado: 'ok' | 'aviso' | 'fallo' | 'nc'; detalle: string; causa?: string };
+  type Res = { dominio: string; marca: string; nivel: string; titular: string; resumen: string; causas: string[]; bien: number; total: number; comprobaciones: Comp[] };
+  const ESTADOS = { ok: 'Bien', aviso: 'Mejorable', fallo: 'Falla', nc: 'Sin comprobar' };
+  const ERRORES: Record<string, string> = {
+    web: 'Escribe la dirección de tu web, por ejemplo tuempresa.es.',
+    no_existe: 'No encontramos esa web. Revisa que esté bien escrita.',
+    demasiadas: 'Has hecho muchas comprobaciones seguidas. Espera unos minutos y vuelve a probar.',
+  };
+  const AYUDA = 'Gratis y sin dejar tus datos. Tarda unos segundos.';
+
+  const nodo = <K extends keyof HTMLElementTagNameMap>(t: K, texto = '', clase = '') => {
+    const e = document.createElement(t);
+    if (texto) e.textContent = texto;
+    if (clase) e.className = clase;
+    return e;
+  };
+  const pedir = async (datos: Record<string, unknown>) => {
+    const r = await fetch('/api/visibilidad/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) throw new Error(j.error || String(r.status));
+    return j;
+  };
+  // Origen de la visita (utm_*, gclid…), igual que en el resto de formularios.
+  function origenVisita() {
+    const q = new URLSearchParams(location.search);
+    const visto = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'msclkid'].filter((k) => q.get(k)).map((k) => `${k}=${q.get(k)!.slice(0, 120)}`).join(' · ');
+    try {
+      if (visto) sessionStorage.setItem('eos_origen', `${visto} · entrada ${location.pathname}`);
+      const previo = sessionStorage.getItem('eos_origen') || '';
+      if (previo) return previo;
+      return document.referrer && !document.referrer.startsWith(location.origin) ? `referer=${new URL(document.referrer).hostname}` : '';
+    } catch { return visto; }
+  }
+  const origen = origenVisita();
+
+  const caja = document.querySelector<HTMLElement>('.tv');
+  if (caja) {
+    const $ = <T extends HTMLElement = HTMLElement>(s: string) => caja.querySelector<T>(s)!;
+    const nombres: Record<string, string> = JSON.parse(document.getElementById('tv-bloques-nombres')!.textContent!);
+    const entrada = $<HTMLFormElement>('.tv-entrada'), campo = $<HTMLInputElement>('#tv-web'), estado = $('.tv-estado');
+    const resultado = $('.tv-resultado'), lead = $<HTMLFormElement>('.tv-lead');
+    let web = '';
+
+    const previa = new URLSearchParams(location.search).get('web');
+    if (previa) campo.value = previa.slice(0, 200);
+
+    entrada.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const boton = entrada.querySelector('button')!;
+      web = campo.value.trim();
+      campo.setAttribute('aria-invalid', String(!web));
+      estado.classList.toggle('mal', !web);
+      if (!web) { estado.textContent = ERRORES.web; campo.focus(); return; }
+      boton.disabled = true;
+      estado.textContent = 'Entrando en tu web como lo haría un bot de IA…';
+      try {
+        const j = await pedir({ accion: 'analizar', web });
+        pintar(j.resultado);
+        window.eosEvento?.('test_visibilidad', { resultado: j.resultado.nivel, bien: j.resultado.bien, pagina: location.pathname });
+      } catch (err) {
+        const c = (err as Error).message;
+        estado.textContent = ERRORES[c] ?? 'No hemos podido hacer el test. Vuelve a intentarlo en un momento.';
+        estado.classList.add('mal');
+        if (c === 'web' || c === 'no_existe') { campo.setAttribute('aria-invalid', 'true'); campo.focus(); }
+      } finally { boton.disabled = false; }
+    });
+
+    function pintar(r: Res) {
+      $('.tv-dominio').textContent = r.dominio;
+      $('.tv-titular').textContent = r.titular;
+      $('.tv-resumen').textContent = r.resumen;
+      $('.tv-alba figcaption').replaceChildren(nodo('strong', `${r.bien} de ${r.total}`), 'comprobaciones bien');
+      // 0 = escondido bajo el horizonte; todas bien = sol entero en el cielo.
+      const sol = caja!.querySelector<SVGElement>('.tv-sol')!;
+      sol.style.transform = 'translateY(0)';
+      requestAnimationFrame(() => requestAnimationFrame(() => { sol.style.transform = `translateY(${-96 * (r.total ? r.bien / r.total : 0)}px)`; }));
+
+      const porId = new Map(r.comprobaciones.map((c) => [c.id, c]));
+      $('.tv-causas').hidden = !r.causas.length;
+      $('.tv-causas ol').replaceChildren(...r.causas.map((id) => {
+        const c = porId.get(id)!;
+        const li = nodo('li');
+        li.append(nodo('strong', c.detalle), nodo('p', c.causa));
+        return li;
+      }));
+
+      $('.tv-bloques').replaceChildren(...Object.entries(nombres).flatMap(([b, nombre]) => {
+        const suyas = r.comprobaciones.filter((c) => c.bloque === b);
+        if (!suyas.length) return [];
+        const d = nodo('div');
+        d.append(nodo('h4', nombre), ...suyas.map((c) => {
+          const f = nodo('div', '', 'tv-comp');
+          f.dataset.id = c.id;
+          const t = nodo('div');
+          t.append(nodo('strong', c.titulo), nodo('p', c.detalle));
+          f.append(nodo('span', ESTADOS[c.estado], `tv-marca tv-marca--${c.estado}`), t);
+          return f;
+        }));
+        return [d];
+      }));
+      $<HTMLDetailsElement>('.tv-detalle').open = false;
+
+      const n = r.comprobaciones.filter((c) => c.estado === 'fallo' || c.estado === 'aviso').length;
+      $('.tv-informe').hidden = n === 0;
+      $('.tv-lead-sub').textContent = n === 1 ? 'Te mandamos el punto que falla explicado paso a paso.' : `Te mandamos los ${n} puntos por mejorar explicados paso a paso y por orden, con el código listo para pegar donde hace falta.`;
+      lead.hidden = false;
+      $('.tv-ok').hidden = true;
+      $('.tv-lead-estado').textContent = '';
+      $('.tv-lead-error').hidden = true;
+
+      const marca = r.marca === r.dominio ? r.dominio : `${r.marca} (${r.dominio})`;
+      $('.tv-preguntas').replaceChildren(...[
+        `¿Qué sabes de ${marca}? Cita tus fuentes.`,
+        '¿Qué empresas de [tu sector] en [tu ciudad] me recomiendas y por qué?',
+        `Compara ${r.marca} con [un competidor]. ¿Cuál elegirías y por qué?`,
+      ].map((q) => {
+        const li = nodo('li');
+        const b = nodo('button', 'Copiar');
+        b.type = 'button';
+        b.setAttribute('aria-label', `Copiar: ${q}`);
+        b.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(q); b.textContent = 'Copiada'; } catch { b.textContent = 'Cópiala a mano'; }
+          setTimeout(() => { b.textContent = 'Copiar'; }, 2000);
+        });
+        li.append(nodo('span', q), b);
+        return li;
+      }));
+
+      entrada.hidden = true;
+      resultado.hidden = false;
+      caja!.scrollIntoView({ block: 'start' });
+      resultado.focus({ preventScroll: true });
+    }
+
+    lead.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const aviso = $('.tv-lead-estado'), boton = lead.querySelector('button')!;
+      aviso.className = 'tv-lead-estado';
+      $('.tv-lead-error').hidden = true;
+      let primero: HTMLElement | null = null;
+      for (const el of lead.querySelectorAll<HTMLInputElement>('[required]')) {
+        const malo = el.type === 'checkbox' ? !el.checked : !el.value.trim() || (el.type === 'email' && !/^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+$/.test(el.value.trim()));
+        el.setAttribute('aria-invalid', String(malo));
+        if (malo && !primero) primero = el;
+      }
+      if (primero) { aviso.textContent = 'Revisa el nombre, el correo y la casilla de privacidad.'; aviso.classList.add('mal'); primero.focus(); return; }
+      boton.disabled = true;
+      aviso.textContent = 'Enviando…';
+      try {
+        const j = await pedir({ ...Object.fromEntries(new FormData(lead)), accion: 'informe', web, consent: true, pagina: location.pathname, origen });
+        window.eosEvento?.('generate_lead', { form_tipo: 'test_visibilidad', pagina: location.pathname });
+        for (const [id, s] of Object.entries<{ solucion: string; codigo?: string }>(j.soluciones ?? {})) {
+          const destino = caja!.querySelector(`.tv-comp[data-id="${id}"] > div`);
+          if (!destino) continue;
+          const c = nodo('div', '', 'tv-sol-caja');
+          c.append(nodo('p', s.solucion));
+          if (s.codigo) c.append(nodo('pre', s.codigo));
+          destino.append(c);
+        }
+        $<HTMLDetailsElement>('.tv-detalle').open = true;
+        $('.tv-ok p').textContent = j.enviado === false ? 'No hemos podido mandarte el correo, pero las tienes en la lista de comprobaciones, justo encima.' : 'Las hemos añadido a la lista de comprobaciones, justo encima, y te las hemos mandado por correo.';
+        lead.hidden = true;
+        $('.tv-ok').hidden = false;
+        $('.tv-ok').focus();
+      } catch (err) {
+        const c = (err as Error).message;
+        aviso.textContent = c === 'demasiadas' ? ERRORES.demasiadas : '';
+        if (c === 'demasiadas') aviso.classList.add('mal'); else $('.tv-lead-error').hidden = false;
+      } finally { boton.disabled = false; }
+    });
+
+    $('.tv-otra').addEventListener('click', () => {
+      resultado.hidden = true;
+      entrada.hidden = false;
+      estado.textContent = AYUDA;
+      campo.value = '';
+      campo.focus();
+    });
+  }
+</script>
