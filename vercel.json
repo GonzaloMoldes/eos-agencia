@@ -1,5 +1,6 @@
 {
   "framework": "astro",
+  "regions": ["cdg1"],
   "trailingSlash": true,
   "redirects": [
     {

@@ -101,6 +101,7 @@ borrador: false              # true = solo se ve en local
 - Es una página oculta: lleva `noindex` y no está en el menú, el sitemap ni `llms.txt`. Quien tenga el enlace puede entrar.
 - Para llevar a ella desde un artículo: `herramienta: visibilidad-ia` en su cabecera. Pone un botón arriba y un recuadro al final.
 - Usa las mismas variables de entorno que los formularios (`RESEND_API_KEY`…). No llama a ninguna IA: no tiene coste por uso.
+- Las funciones corren en París (`regions` en `vercel.json`): desde EE. UU., algunas webs redirigen a otra edición o bloquean la visita.
 - Límite por IP: 12 análisis cada 10 minutos, por instancia. Conviene añadir en Vercel → Firewall una regla de límite para `/api/visibilidad/`.
 - Eventos de GA4: `test_visibilidad` (`resultado`, `bien`) y `generate_lead` con `form_tipo: test_visibilidad`.
 

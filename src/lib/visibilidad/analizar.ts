@@ -40,7 +40,7 @@ const BUSQUEDA: [bot: string, ia: string][] = [
 const ENTRENAMIENTO: [string, string][] = [
   ['GPTBot', 'ChatGPT'], ['ClaudeBot', 'Claude'], ['Google-Extended', 'Gemini'], ['CCBot', 'Common Crawl'],
 ];
-const lista = (x: string[]) => (x.length < 2 ? x.join('') : `${x.slice(0, -1).join(', ')} y ${x.at(-1)}`);
+const lista = (x: string[]) => (x.length < 2 ? x.join('') : `${x.slice(0, -1).join(', ')} ${/^h?i/i.test(x.at(-1)!) ? 'e' : 'y'} ${x.at(-1)}`);
 const corta = (s: string, n = 90) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
 
 export class ErrorAnalisis extends Error {
@@ -176,7 +176,8 @@ export async function analizar(inicio: string, pedir: Pedir = crearPedir()): Pro
       return !t.some((x) => /^(Person|Product|Offer|WebSite|WebPage|Event|Place|PostalAddress|ContactPoint|Article|BlogPosting)$/.test(x)) && !!o.name && !!(o.address || o.telephone);
     });
     const conNombre = p.schema.find((o) => o === org && typeof o.name === 'string' && o.name) ?? p.schema.find((o) => typeof o.name === 'string' && tipos(o).some((t) => /Organization|LocalBusiness|WebSite/.test(t)));
-    marca = corta(String(conNombre?.name ?? '').trim() || p.nombreSitio || dominio, 60);
+    // Sin el eslogan que algunas webs pegan al nombre («Marca | Desde 1906»).
+    marca = corta((String(conNombre?.name ?? '').trim() || p.nombreSitio || dominio).split(/\s+[|·–—-]\s+/)[0], 60);
 
     pon({
       id: 'texto', bloque: 'claridad', titulo: 'Texto legible sin JavaScript', critico: true,
