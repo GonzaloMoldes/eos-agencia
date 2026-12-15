@@ -86,11 +86,6 @@ Con la auditoría ya hecha, llega el momento de echarle un vistazo a tu web. Las
 - **Cuidar el renderizado:** el contenido valioso debe figurar en el HTML final que se ofrece al bot. Revisa el JavaScript que se ejecuta en el navegador: podría esconder contenido importante que los agentes de IA no ven.
 - **Implementar datos estructurados:** ayudan a la IA a incluirte en su esquema mental y a entender rápidamente qué tipo de servicios ofreces.
 
-<aside class="cta-linea">
-<p><strong>¿Prefieres que lo revisemos nosotros?</strong> En el diagnóstico gratuito de SEO y GEO miramos tu web, preguntamos a los asistentes de IA por tu sector y te decimos qué arreglar primero.</p>
-<a href="/diagnostico/">Pedir mi diagnóstico gratuito →</a>
-</aside>
-
 ### Paso 3: Define y refuerza tu «entidad de marca»
 
 La IA no lee tu marca como un nombre, sino como una entidad: una ficha con un nombre canónico, una categoría, unos atributos y unas relaciones. Si esa ficha está incompleta o se contradice entre tu web, tus cuentas en redes sociales y los directorios, el modelo no sabe cuál es la versión válida de ti.
@@ -105,21 +100,11 @@ Recuerda que la experiencia real es muy valiosa para la IA: añade testimonios y
 
 En EOS Studio analizamos tu brecha de visibilidad frente a tus competidores y gestionamos tu contenido para que consigas más menciones, más tráfico y más visibilidad.
 
-<aside class="cta-linea">
-<p><strong>Cuéntanos qué vendes y a quién.</strong> Te respondemos con las preguntas que tu cliente hace a la IA y el contenido que te falta para aparecer en ellas.</p>
-<a href="/contacto/">Hablar con el equipo →</a>
-</aside>
-
 ### Paso 5: Consigue menciones en fuentes externas
 
 La presencia en directorios, foros y webs especializadas se ha convertido en algo crucial, hasta el punto de que los bots de IA construyen la entidad de tu marca a partir de lo que dicen otras fuentes autorizadas.
 
 Contar con una estrategia de medios se ha convertido en una obligación en la nueva era de la búsqueda impulsada por inteligencia artificial.
-
-<aside class="cta-linea">
-<p><strong>Que hablen de ti donde la IA busca.</strong> Con Digital PR y link building conseguimos menciones en medios y webs de tu sector que refuerzan tu marca ante Google y ante la IA.</p>
-<a href="/servicios/autoridad-digital/">Ver Autoridad digital →</a>
-</aside>
 
 ### Paso 6: Mide, ajusta y repite
 
