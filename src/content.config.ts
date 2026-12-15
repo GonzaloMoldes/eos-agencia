@@ -13,8 +13,8 @@ const blog = defineCollection({
     fecha: z.coerce.date(),
     actualizado: z.coerce.date().optional(),
     tipo: z.enum(['guia', 'articulo']),
-    // 'equipo' o el nombre de una persona de src/data/equipo.ts
-    autor: z.string().default('equipo'),
+    // Nombre de una persona de src/data/equipo.ts ('equipo' = sin firma personal)
+    autor: z.string().default('Gonzalo Moldes'),
     etiquetas: z.array(z.string()).default([]),
     servicio: z.string().optional(),   // slug de servicio relacionado (enlaza al final)
     borrador: z.boolean().default(false),

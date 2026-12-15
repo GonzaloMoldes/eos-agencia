@@ -5,7 +5,6 @@ descripcion: "¿Tu marca no sale en ChatGPT ni en la IA de Google? Descubre las 
 fecha: 2026-12-15
 tipo: articulo
 etiquetas: ["GEO", "IA", "SEO", "autoridad digital"]
-autor: "Gonzalo Moldes"
 servicio: seo-geo
 herramienta: visibilidad-ia
 faq:

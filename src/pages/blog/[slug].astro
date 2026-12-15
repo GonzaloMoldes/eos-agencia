@@ -36,7 +36,7 @@ const schema = {
   dateModified: (d.actualizado ?? d.fecha).toISOString(),
   inLanguage: 'es',
   author: autor
-    ? { '@type': 'Person', name: autor.nombre, url: autor.linkedin }
+    ? { '@type': 'Person', name: autor.nombre, jobTitle: autor.cargo, url: autor.linkedin, sameAs: [autor.linkedin], worksFor: { '@id': `${BASE_URL}/#organization` } }
     : { '@id': `${BASE_URL}/#organization` },
   publisher: { '@id': `${BASE_URL}/#organization` },
   keywords: d.etiquetas.join(', '),
