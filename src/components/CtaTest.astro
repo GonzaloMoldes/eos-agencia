@@ -1,22 +1,17 @@
 ---
 // CTA de un artículo hacia el test de visibilidad en la IA (página oculta).
-// variante 'cabecera': aviso destacado en el hero («no te lo pierdas»).
-// variante 'final': bloque grande al terminar el artículo.
-// Los dos llevan un campo: el test recibe la web en ?web= y arranca solo.
+// variante 'cabecera': aviso destacado en el hero que lleva al bloque final.
+// variante 'final': bloque grande al terminar el artículo, con campo para la web
+// (el test la recibe en ?web= y arranca solo).
 interface Props { variante?: 'cabecera' | 'final' }
 const { variante = 'final' } = Astro.props;
 const miramos = ['Si los bots de la IA pueden entrar en tu web', 'Si entienden quién eres y qué haces', 'Si pueden comprobar que eres de fiar', 'Si respondes a lo que pregunta tu cliente'];
 ---
 {variante === 'cabecera' ? (
   <aside class="ctat ctat--cabecera" aria-label="Test de visibilidad en la IA">
-    <p class="ctat-sello"><span aria-hidden="true">✦</span> Herramienta gratuita</p>
-    <p class="ctat-titulo">No te pierdas el test: comprueba en segundos si la IA puede leer, entender y citar tu web.</p>
-    <form class="ctat-form" action="/test-visibilidad-ia/#test" method="get" data-cta="test_cabecera">
-      <label class="sr" for="ctat-web-c">Tu web</label>
-      <input id="ctat-web-c" name="web" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="tuempresa.es">
-      <button class="btn btn--aurora" type="submit">Probar gratis <span class="flecha">→</span></button>
-    </form>
-    <p class="ctat-nota">Sin registro · resultado al instante</p>
+    <p class="ctat-sello"><span aria-hidden="true">✦</span> No te lo pierdas</p>
+    <p class="ctat-titulo">Al final del artículo tienes un test gratuito para comprobar en segundos si la IA puede leer, entender y citar tu web.</p>
+    <a class="btn btn--aurora" href="#test-ia" data-cta="test_cabecera">Ir al test gratis <span class="flecha">↓</span></a>
   </aside>
 ) : (
   <aside class="ctat ctat--final" id="test-ia" aria-labelledby="ctat-t">
@@ -33,9 +28,9 @@ const miramos = ['Si los bots de la IA pueden entrar en tu web', 'Si entienden q
   </aside>
 )}
 <script>
-  document.querySelectorAll<HTMLFormElement>('.ctat-form').forEach((f) => f.addEventListener('submit', () => {
-    (window as any).eosEvento?.('cta_test_visibilidad', { posicion: f.dataset.cta, pagina: location.pathname });
-  }));
+  const ev = (posicion?: string) => (window as any).eosEvento?.('cta_test_visibilidad', { posicion, pagina: location.pathname });
+  document.querySelectorAll<HTMLFormElement>('.ctat-form').forEach((f) => f.addEventListener('submit', () => ev(f.dataset.cta)));
+  document.querySelectorAll<HTMLAnchorElement>('a[data-cta]').forEach((a) => a.addEventListener('click', () => ev(a.dataset.cta)));
 </script>
 <style>
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
@@ -51,7 +46,8 @@ const miramos = ['Si los bots de la IA pueden entrar en tu web', 'Si entienden q
   .ctat--cabecera{margin-top:18px;max-width:640px;padding:22px 24px;background:linear-gradient(#fff,#fff) padding-box,var(--degradado) border-box;border:2px solid transparent;box-shadow:0 24px 50px -28px rgba(240,122,69,.8);}
   .ctat--cabecera .ctat-sello{color:var(--aurora-ink);}
   .ctat--cabecera .ctat-titulo{margin:0;font-family:var(--serif);font-size:clamp(1.45rem,2.4vw,1.8rem);line-height:1.15;color:var(--tinta);}
-  .ctat--cabecera .ctat-nota{color:var(--tinta-3);}
+  .ctat--cabecera .btn{text-decoration:none;}
+  .ctat--final{scroll-margin-top:110px;}
 
   /* Final: banda oscura a todo el ancho del texto */
   .ctat--final{margin:56px 0 24px;padding:clamp(28px,5vw,48px);background:radial-gradient(120% 90% at 100% 0%,rgba(240,122,69,.35),transparent 60%),var(--noche);color:#F4F1EB;box-shadow:var(--sombra);}
