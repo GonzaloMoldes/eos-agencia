@@ -225,6 +225,8 @@ import { SITIO, whatsappUrl } from '../data/sitio';
         if (c === 'web' || c === 'no_existe') { campo.setAttribute('aria-invalid', 'true'); campo.focus(); }
       } finally { boton.disabled = false; }
     });
+    // Si llega desde el CTA de un artículo con la web escrita, el test arranca solo.
+    if (previa?.trim()) entrada.requestSubmit();
 
     function pintar(r: Res) {
       $('.tv-dominio').textContent = r.dominio;

@@ -8,6 +8,7 @@ const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
     titulo: z.string(),
+    h1: z.string().optional(),         // titular visible si debe ser distinto del <title>
     descripcion: z.string(),           // meta description (≈150-160 caracteres)
     fecha: z.coerce.date(),
     actualizado: z.coerce.date().optional(),

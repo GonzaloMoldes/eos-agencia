@@ -1,14 +1,67 @@
 ---
 // CTA de un artículo hacia el test de visibilidad en la IA (página oculta).
+// variante 'cabecera': aviso destacado en el hero («no te lo pierdas»).
+// variante 'final': bloque grande al terminar el artículo.
+// Los dos llevan un campo: el test recibe la web en ?web= y arranca solo.
+interface Props { variante?: 'cabecera' | 'final' }
+const { variante = 'final' } = Astro.props;
+const miramos = ['Si los bots de la IA pueden entrar en tu web', 'Si entienden quién eres y qué haces', 'Si pueden comprobar que eres de fiar', 'Si respondes a lo que pregunta tu cliente'];
 ---
-<aside class="cta-test">
-  <h2>¿Qué frena a tu marca?</h2>
-  <p>Escribe tu web y te decimos en unos segundos qué impide que la IA la lea, la entienda o la cite. Gratis y sin dejar tus datos.</p>
-  <a class="btn btn--aurora" href="/test-visibilidad-ia/">Comprobar mi web <span class="flecha">→</span></a>
-</aside>
+{variante === 'cabecera' ? (
+  <aside class="ctat ctat--cabecera" aria-label="Test de visibilidad en la IA">
+    <p class="ctat-sello"><span aria-hidden="true">✦</span> Herramienta gratuita</p>
+    <p class="ctat-titulo">No te pierdas el test: comprueba en segundos si la IA puede leer, entender y citar tu web.</p>
+    <form class="ctat-form" action="/test-visibilidad-ia/#test" method="get" data-cta="test_cabecera">
+      <label class="sr" for="ctat-web-c">Tu web</label>
+      <input id="ctat-web-c" name="web" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="tuempresa.es">
+      <button class="btn btn--aurora" type="submit">Probar gratis <span class="flecha">→</span></button>
+    </form>
+    <p class="ctat-nota">Sin registro · resultado al instante</p>
+  </aside>
+) : (
+  <aside class="ctat ctat--final" id="test-ia" aria-labelledby="ctat-t">
+    <p class="ctat-sello"><span aria-hidden="true">✦</span> Test gratuito de visibilidad en la IA</p>
+    <h2 id="ctat-t">¿Qué le impide a la IA <em>recomendar tu marca</em>?</h2>
+    <p class="ctat-lead">Has leído la teoría. Ahora compruébalo con tu web: escribe la dirección y en unos segundos verás qué la frena.</p>
+    <ul class="ctat-lista">{miramos.map((m) => <li>{m}</li>)}</ul>
+    <form class="ctat-form" action="/test-visibilidad-ia/#test" method="get" data-cta="test_final">
+      <label class="sr" for="ctat-web-f">Tu web</label>
+      <input id="ctat-web-f" name="web" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="tuempresa.es">
+      <button class="btn btn--aurora" type="submit">Hacer el test gratis <span class="flecha">→</span></button>
+    </form>
+    <p class="ctat-nota">Gratis · sin dejar tus datos · resultado al instante</p>
+  </aside>
+)}
+<script>
+  document.querySelectorAll<HTMLFormElement>('.ctat-form').forEach((f) => f.addEventListener('submit', () => {
+    (window as any).eosEvento?.('cta_test_visibilidad', { posicion: f.dataset.cta, pagina: location.pathname });
+  }));
+</script>
 <style>
-  .cta-test{position:relative;z-index:51;margin:48px 0;display:grid;gap:14px;justify-items:start;background:linear-gradient(180deg,#F8E6DE,#FBF4EA);border:1px solid var(--linea);border-radius:var(--radio);box-shadow:var(--sombra);padding:clamp(24px,4vw,36px);}
-  .cta-test h2{margin:0;font-size:clamp(1.9rem,3.4vw,2.4rem);}
-  .cta-test p{margin:0;}
-  .cta-test .btn{color:var(--tinta);text-decoration:none;}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  .ctat{position:relative;z-index:51;display:grid;gap:14px;justify-items:start;border-radius:var(--radio);}
+  .ctat-sello{margin:0;font-family:var(--etiqueta);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;}
+  .ctat-form{display:flex;flex-wrap:wrap;gap:10px;width:100%;}
+  .ctat-form input{flex:1 1 240px;min-width:0;font:inherit;font-size:1.05rem;color:var(--tinta);padding:14px 18px;border:1px solid var(--linea-2);border-radius:999px;background:#fff;}
+  .ctat-form input:focus{outline:2px solid var(--aurora);outline-offset:1px;border-color:transparent;}
+  .ctat-form .btn{flex:none;cursor:pointer;border:0;font:inherit;}
+  .ctat-nota{margin:0;font-size:.88rem;}
+
+  /* Cabecera: tarjeta clara con borde de degradado que salta a la vista en el hero */
+  .ctat--cabecera{margin-top:18px;max-width:640px;padding:22px 24px;background:linear-gradient(#fff,#fff) padding-box,var(--degradado) border-box;border:2px solid transparent;box-shadow:0 24px 50px -28px rgba(240,122,69,.8);}
+  .ctat--cabecera .ctat-sello{color:var(--aurora-ink);}
+  .ctat--cabecera .ctat-titulo{margin:0;font-family:var(--serif);font-size:clamp(1.45rem,2.4vw,1.8rem);line-height:1.15;color:var(--tinta);}
+  .ctat--cabecera .ctat-nota{color:var(--tinta-3);}
+
+  /* Final: banda oscura a todo el ancho del texto */
+  .ctat--final{margin:56px 0 24px;padding:clamp(28px,5vw,48px);background:radial-gradient(120% 90% at 100% 0%,rgba(240,122,69,.35),transparent 60%),var(--noche);color:#F4F1EB;box-shadow:var(--sombra);}
+  .ctat--final .ctat-sello{color:var(--azafran);}
+  .ctat--final h2{margin:0;color:#fff;font-size:clamp(2.1rem,4vw,3rem);line-height:1.05;}
+  .ctat--final h2 em{background:var(--degradado);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .ctat--final .ctat-lead{margin:0;font-size:1.12rem;color:rgba(244,241,235,.9);max-width:46ch;}
+  .ctat-lista{list-style:none;margin:4px 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 22px;width:100%;}
+  .ctat-lista li{position:relative;padding-left:26px;color:rgba(244,241,235,.92);}
+  .ctat-lista li::before{content:'✓';position:absolute;left:0;top:0;color:var(--azafran);font-weight:700;}
+  .ctat--final .ctat-form input{border-color:transparent;}
+  .ctat--final .ctat-nota{color:rgba(244,241,235,.7);}
 </style>
