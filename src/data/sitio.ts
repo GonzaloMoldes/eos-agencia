@@ -29,7 +29,7 @@ export const SITIO = {
 
   // Redes de la agencia. Vacío = el icono se muestra como «próximamente».
   redes: {
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/company/eos-studio-agencia/',
     instagram: '',
   },
 
