@@ -1,8 +1,9 @@
-// Copy: borrador propio (PROPUESTA, sin publicar; pendiente de revisión del equipo).
+// Copy: borrador propio (publicado; pendiente de revisión del equipo).
 // Nombre comercial: «Campañas de proximidad» (la URL mantiene «publicidad-exterior»,
 // que es lo que se busca).
-// Enfoque: campaña local 360 = publicidad exterior cerca del negocio + SEO local +
-// anuncios online en la misma zona, medido en conjunto.
+// Enfoque: «valla conectada» = exterior cerca del negocio + QR con landing por valla +
+// remarketing con consentimiento y anuncios en la zona + SEO local + seguimiento de
+// contactos. Solo lo que se entrega hoy (el sistema propio de escaneos está por construir).
 // Keyword principal: publicidad exterior local / publicidad local para negocios.
 // Secundarias: mupis y vallas cerca de tu negocio, SEO local, Google Business Profile,
 // anuncios geolocalizados, campaña de apertura, marketing local.
@@ -13,46 +14,48 @@ import type { PaginaServicio } from '../tipos';
 export const pagina: PaginaServicio = {
   slug: 'publicidad-exterior',
   title: 'Campañas de proximidad: publicidad exterior y local | EOS Studio',
-  description: 'Campañas de proximidad: publicidad exterior cerca de tu negocio, SEO local y anuncios en tu zona. Más de 2.000 puntos de publicidad en toda España, medidos en conjunto.',
+  description: 'Campañas de proximidad: vallas y mupis cerca de tu negocio conectadas con el móvil. QR con tu oferta, anuncios a quien te ha visto y resultados por valla. Más de 2.000 puntos en España.',
   escena: 'publicidad-exterior',
   hero: {
-    h1: 'Que te vean en la calle y <em>te encuentren en Google</em>',
-    subtitulo: 'Campañas de proximidad: publicidad exterior + SEO local + anuncios en tu zona',
+    h1: 'Que te vean en la calle y <em>te vuelvan a ver en el móvil</em>',
+    subtitulo: 'Campañas de proximidad: vallas conectadas con tus anuncios, tu Google y tus contactos',
     intro: [
-      'Ponemos tu marca en mupis, vallas y pantallas cerca de tu negocio, con una red de más de 2.000 puntos de publicidad en toda España.',
-      'Y nos aseguramos de que, cuando alguien te vea y te busque, encuentre tu ficha de Google cuidada, buenas reseñas y anuncios tuyos en el móvil. Una sola campaña de proximidad, en tu zona, medida de principio a fin.',
+      'Ponemos tu marca en vallas, mupis y pantallas cerca de tu negocio, con una red de más de 2.000 puntos de publicidad en toda España.',
+      'Y hacemos que la valla no se quede en la calle: quien la escanea ve tu oferta en el móvil, vuelve a encontrarte en Instagram y Google los días siguientes y, si te deja sus datos, entra en tu lista con seguimiento. Al final sabes qué te ha traído cada valla.',
     ],
     cta: 'Pide una propuesta para tu zona',
   },
   bloques: [
     {
       tipo: 'problema',
-      titulo: 'Un cartel sin Google detrás <em>es dinero a medias</em>',
-      intro: 'Quien ve tu publicidad en la calle casi nunca escanea un QR. Te busca después: por tu nombre o con un «cerca de mí». Ahí se decide si la campaña da clientes.',
+      titulo: 'Una valla que no puedes medir <em>es dinero a medias</em>',
+      intro: 'La publicidad exterior funciona: se ve, no se puede bloquear y está en el camino de tu cliente. El problema es lo que pasa después.',
       puntos: [
-        'Inviertes en carteles o folletos, pero tu ficha de Google tiene pocas reseñas, fotos antiguas o el horario mal.',
-        'Haces anuncios online para toda la provincia cuando tus clientes están a diez minutos de tu local.',
-        'Abres un local nuevo y en el barrio aún no saben que existes.',
-        'Has hecho publicidad exterior alguna vez y no supiste qué te aportó.',
+        'La gente ve tu valla, le interesa… y a los cinco minutos se ha olvidado.',
+        'Pagas la campaña y no sabes cuántos clientes te ha traído ni qué ubicación ha funcionado mejor.',
+        'Quien te busca después encuentra una ficha de Google con pocas reseñas o datos desactualizados.',
+        'Los contactos que llegan no tienen seguimiento y se pierden cuando se retira la valla.',
       ],
     },
     {
       tipo: 'formula',
-      titulo: 'No vendemos carteles sueltos. <em>Los conectamos con tu marketing local.</em>',
-      texto: 'Combinamos **publicidad exterior cerca de tu negocio, SEO local y anuncios en la misma zona** para que cada impacto en la calle tenga continuidad en el móvil.',
-      formula: ['Calle', 'Google', 'Anuncios'],
-      resultado: 'Clientes en tu zona',
-      cierre: 'Te ven, te buscan y te encuentran.',
+      titulo: 'No vendemos carteles sueltos. <em>Conectamos la calle con el móvil.</em>',
+      texto: 'Cada valla lleva su propia **página con tu oferta**, tus **anuncios en el móvil** y un **seguimiento** para quien deja sus datos. Así un impacto en la calle se convierte en una conversación que continúa.',
+      formula: ['Valla', 'Móvil', 'Seguimiento'],
+      resultado: 'Clientes medidos',
+      cierre: 'Te ven, te vuelven a ver y te eligen.',
       cta: 'Quiero una campaña de proximidad',
     },
     {
       tipo: 'enfoque',
-      titulo: 'Tres piezas que trabajan <em>en el mismo radio</em>',
-      intro: 'Definimos el área donde están tus clientes y concentramos ahí la inversión, en lugar de repartirla por toda la ciudad o la provincia.',
+      titulo: 'Cómo una valla <em>se convierte en clientes</em>',
+      intro: 'Todo ocurre en el radio donde están tus clientes y en las mismas fechas, para que cada pieza refuerce a la anterior.',
       items: [
-        { t: 'Publicidad exterior cerca de ti', d: 'Mupis, marquesinas, vallas y pantallas digitales en las calles y zonas de paso de tu barrio o tu ciudad, elegidos de una red de más de 2.000 puntos.' },
-        { t: 'SEO local', d: 'Ficha de Google Business Profile completa, reseñas, fotos y página de tu ubicación, para aparecer en el mapa y en las búsquedas «cerca de mí».' },
-        { t: 'Anuncios en tu zona', d: 'Google Ads y Meta Ads limitados a unos kilómetros de tu negocio, para volver a impactar en el móvil a quien ya ha visto tu cartel.' },
+        { t: 'Tu valla, cerca de tu negocio', d: 'Vallas, mupis, marquesinas y pantallas en las calles y zonas de paso de tu barrio o tu ciudad, elegidas de una red de más de 2.000 puntos.' },
+        { t: 'Escanean y ven tu oferta', d: 'Cada soporte lleva un QR que abre una página con la misma imagen de la valla y tu oferta. Quien la ha visto la reconoce al instante.' },
+        { t: 'Te vuelven a ver en el móvil', d: 'Quien escanea y da su permiso, y la gente de la zona de la valla, ve tus anuncios en Instagram, Facebook, Google y YouTube durante los días siguientes.' },
+        { t: 'Te encuentran cuando te buscan', d: 'Tu ficha de Google, tus reseñas y tu web, al día antes de salir a la calle, para quien te busca por tu nombre o con un «cerca de mí».' },
+        { t: 'Ningún contacto se pierde', d: 'Quien deja sus datos para la oferta entra en tu lista con un seguimiento automático por email o WhatsApp. La campaña sigue rindiendo cuando se retira la valla.' },
       ],
     },
     {
@@ -61,18 +64,18 @@ export const pagina: PaginaServicio = {
       intro: 'Vallas, mupis, marquesinas y pantallas en capitales, ciudades medianas y zonas de paso. Dinos dónde está tu negocio y te enviamos los soportes disponibles a tu alrededor.',
       cifras: [
         { t: '+2.000', d: 'puntos de publicidad exterior en nuestra red.' },
-        { t: '3', d: 'piezas en el mismo radio: calle, Google y anuncios en tu zona.' },
-        { t: '1', d: 'solo equipo para ubicaciones, diseño, instalación y medición.' },
+        { t: 'QR', d: 'en cada soporte, con su propia página y su oferta, para saber qué te trae cada valla.' },
+        { t: '1', d: 'solo equipo para ubicaciones, diseño, instalación, anuncios y medición.' },
       ],
     },
     {
       tipo: 'proceso',
-      titulo: 'Cómo trabajamos: <em>primero la base, después la calle</em>',
+      titulo: 'Cómo trabajamos: <em>de la calle al móvil</em>',
       pasos: [
-        { t: 'Preparamos tu presencia local', d: 'Ponemos al día tu ficha de Google, tus reseñas y tu web, y dejamos lista la medición. Así nadie llega a una ficha descuidada.' },
-        { t: 'Elegimos zona y soportes', d: 'Te proponemos ubicaciones cerca de tu negocio con su formato, fechas y coste, y el radio de los anuncios online.' },
-        { t: 'Lanzamos la campaña', d: 'Diseño adaptado a cada soporte, impresión, instalación con fotos de cada punto y anuncios online activos en la misma zona y las mismas fechas.' },
-        { t: 'Medimos el resultado', d: 'Comparamos llamadas, solicitudes de ruta, búsquedas de tu marca y contactos antes y durante la campaña, y te lo contamos en un informe.' },
+        { t: 'Preparamos la base', d: 'Ponemos al día tu ficha de Google y creamos la página de la oferta para cada valla, con su medición y su aviso de privacidad.' },
+        { t: 'Elegimos zona y soportes', d: 'Te proponemos ubicaciones cerca de tu negocio con su formato, fechas y coste, y el plan de anuncios en el móvil.' },
+        { t: 'Lanzamos calle y móvil a la vez', d: 'Instalamos los soportes con su QR (con fotos de cada punto) y activamos los anuncios en la zona y para quien escanea.' },
+        { t: 'Seguimos y medimos', d: 'Los contactos reciben su seguimiento y tú, un informe por valla: escaneos, contactos, búsquedas de tu marca y llamadas.' },
       ],
       cta: 'Solicita tu propuesta',
     },
@@ -89,21 +92,21 @@ export const pagina: PaginaServicio = {
     },
     {
       tipo: 'beneficios',
-      titulo: 'Lo que ganas con <em>una campaña de proximidad</em>',
+      titulo: 'Lo que ganas con <em>una valla conectada</em>',
       items: [
-        { t: 'Cada euro en la calle rinde más', d: 'Quien te ve y te busca encuentra una ficha cuidada, buenas reseñas y un anuncio tuyo, en lugar de a tu competencia.' },
-        { t: 'Inversión concentrada', d: 'Todo el presupuesto se queda en el radio donde están tus clientes, sin impactos que nunca van a venir.' },
-        { t: 'Resultados que se pueden ver', d: 'Llamadas, rutas hacia tu local, búsquedas de tu marca y contactos de la zona, comparados con el periodo anterior.' },
+        { t: 'Tu valla trabaja más días', d: 'Quien la ha visto vuelve a encontrarte en el móvil, cuando está en casa y tiene tiempo de decidir.' },
+        { t: 'Sabes qué te trae cada valla', d: 'Escaneos, contactos y ventas por ubicación. La siguiente campaña se decide con datos, no por intuición.' },
+        { t: 'Clientes que se quedan', d: 'Los contactos pasan a tu lista con seguimiento, así que la inversión sigue rindiendo cuando la campaña termina.' },
       ],
     },
     {
       tipo: 'garantias',
       titulo: 'Campañas de proximidad <em>sin sorpresas</em>',
       puntos: [
-        { t: 'Propuesta por escrito', d: 'cada ubicación con su formato, fechas y coste, y el plan online, antes de contratar.' },
+        { t: 'Propuesta por escrito', d: 'cada ubicación con su formato, fechas y coste, y la inversión en anuncios, antes de contratar.' },
         { t: 'Prueba de instalación', d: 'fotos de cada soporte colocado y de su estado durante la campaña.' },
-        { t: 'Costes separados', d: 'soportes, producción, inversión en anuncios y gestión, detallados en el presupuesto.' },
-        { t: 'Cuentas a tu nombre', d: 'tu ficha de Google y tus cuentas publicitarias son tuyas, antes y después de la campaña.' },
+        { t: 'Con permiso, siempre', d: 'solo volvemos a mostrar anuncios a quien lo ha aceptado, de acuerdo con la normativa de protección de datos.' },
+        { t: 'Tus datos y tus cuentas', d: 'los contactos, tu ficha de Google y tus cuentas publicitarias son tuyos, antes y después de la campaña.' },
       ],
     },
     {
@@ -116,13 +119,13 @@ export const pagina: PaginaServicio = {
   faq: {
     titulo: 'Preguntas frecuentes sobre campañas de proximidad',
     preguntas: [
-      { p: '¿Por qué combinar publicidad exterior con SEO local?', r: 'Porque la mayoría de la gente que ve un cartel no actúa en ese momento: te busca después en Google o en el mapa. Si tu ficha está incompleta o tiene pocas reseñas, parte de lo invertido en la calle se pierde. Por eso preparamos primero tu presencia local y después lanzamos la campaña.' },
+      { p: '¿Qué es una campaña de proximidad?', r: 'Es una campaña que concentra la inversión en la zona donde están tus clientes y conecta la calle con el móvil: vallas o mupis cerca de tu negocio, una página con tu oferta para quien escanea, anuncios en redes y Google en la misma zona, tu ficha de Google al día y seguimiento de los contactos. Todo se lanza y se mide junto.' },
+      { p: '¿Podéis mostrar anuncios a quien ha visto mi valla?', r: 'A quien escanea el QR y da su permiso, sí: le volvemos a mostrar tus anuncios en Instagram, Facebook, Google o YouTube durante los días siguientes. Además, anunciamos tu oferta a la gente que está en la zona de la valla durante la campaña. Lo que nadie puede saber es quién ha mirado tu valla sin interactuar, y desconfía de quien te lo prometa.' },
+      { p: '¿Cómo sé qué me ha traído cada valla?', r: 'Cada soporte tiene su propio QR y su página, así que medimos escaneos, contactos y ventas por ubicación. Lo completamos con las llamadas y las rutas de tu ficha de Google y las búsquedas de tu marca en la zona, comparadas con el periodo anterior.' },
       { p: '¿Tenéis soportes cerca de mi negocio?', r: 'Trabajamos con una red de más de 2.000 puntos de publicidad repartidos por el territorio español. Dinos la dirección de tu negocio y te decimos qué hay disponible en tu zona y en las fechas que necesitas.' },
-      { p: '¿Qué es una campaña de proximidad?', r: 'Es una campaña que concentra toda la inversión en la zona donde están tus clientes: publicidad exterior cerca de tu negocio (mupis, marquesinas, vallas o pantallas), tu ficha de Google y tus reseñas al día, y anuncios en Google y redes sociales limitados a unos kilómetros de tu local. Las tres piezas se lanzan juntas y se miden juntas.' },
-      { p: '¿Cuánto cuesta una campaña de proximidad?', r: 'Depende del número de soportes, del formato, de la zona y de la duración, además de la inversión en anuncios online. Por eso trabajamos con propuestas a medida: te enviamos opciones con su coste para que elijas.' },
-      { p: '¿Cuánto dura una campaña?', r: 'La publicidad exterior suele contratarse por catorcenas (periodos de dos semanas) o por meses. La preparación de tu ficha de Google y tu web se hace antes y sigue sumando cuando la campaña termina.' },
-      { p: '¿Cómo se mide el resultado?', r: 'Comparamos los datos de tu ficha de Google (llamadas, solicitudes de ruta y visitas), las búsquedas de tu marca y los contactos de la zona antes y durante la campaña. Si quieres, añadimos códigos QR o códigos promocionales en los soportes.' },
-      { p: '¿Os encargáis del diseño y la instalación?', r: 'Sí. Adaptamos la creatividad a cada formato, gestionamos la impresión y coordinamos la instalación. Recibes fotos de cada soporte colocado.' },
+      { p: '¿Cuánto cuesta una campaña de proximidad?', r: 'Depende del número de soportes, del formato, de la zona y de la duración, además de la inversión en anuncios. Por eso trabajamos con propuestas a medida: te enviamos opciones con su coste para que elijas.' },
+      { p: '¿Cuánto dura una campaña?', r: 'La publicidad exterior suele contratarse por catorcenas (periodos de dos semanas) o por meses. Los anuncios en el móvil y el seguimiento de los contactos continúan unas semanas más para aprovechar a quien ya te ha visto.' },
+      { p: '¿Os encargáis del diseño y la instalación?', r: 'Sí. Adaptamos la creatividad a cada formato, creamos la página de la oferta, gestionamos la impresión y coordinamos la instalación. Recibes fotos de cada soporte colocado.' },
     ],
   },
 };
