@@ -120,6 +120,10 @@ const schema = {
   .otras a{display:grid;gap:4px;padding:18px 20px;border-radius:16px;border:1px solid var(--linea);background:rgba(255,255,255,.7);text-decoration:none;color:var(--tinta);font-family:var(--serif);font-size:1.4rem;line-height:1.15;}
   .otras a span{font-family:var(--etiqueta);font-size:.8rem;letter-spacing:.1em;color:var(--terracota);}
   .otras a:hover{border-color:var(--aurora);}
+  /* Imágenes y esquemas dentro del texto */
+  .prosa-larga :global(figure){margin:32px 0;display:grid;gap:10px;}
+  .prosa-larga :global(figure img){width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--linea);background:#fff;}
+  .prosa-larga :global(figcaption){font-size:.9rem;color:var(--tinta-3);}
   /* Llamadas dentro del texto (HTML en el .md): <aside class="cta-linea"> */
   .prosa-larga :global(.cta-linea){margin:32px 0;padding:20px 24px;border-radius:16px;border:1px solid var(--linea);border-left:4px solid var(--aurora);background:rgba(255,255,255,.75);display:grid;gap:10px;}
   .prosa-larga :global(.cta-linea p){margin:0;}

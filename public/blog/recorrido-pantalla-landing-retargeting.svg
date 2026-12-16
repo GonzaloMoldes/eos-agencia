@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 270" role="img" aria-label="Recorrido: la persona ve la pantalla y escanea el QR, llega a la landing de medición y después ve campañas de retargeting en Instagram, Google y YouTube">
+<rect width="960" height="270" fill="#FBF4EA"/>
+<rect x="20" y="40" width="250" height="190" rx="22" fill="#FFFFFF" stroke="rgba(20,24,51,.14)"/>
+<circle cx="145" cy="96" r="34" fill="#F8E6DE"/><text x="145" y="108" text-anchor="middle" font-size="32">📺</text>
+<text x="145" y="165" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="30" fill="#141833">Pantalla</text>
+<text x="145" y="198" text-anchor="middle" font-family="Inter Tight, Arial, sans-serif" font-size="16" fill="#474B66">Ve el anuncio y escanea</text>
+<rect x="355" y="40" width="250" height="190" rx="22" fill="#FFFFFF" stroke="rgba(20,24,51,.14)"/>
+<circle cx="480" cy="96" r="34" fill="#F8E6DE"/><text x="480" y="108" text-anchor="middle" font-size="32">📱</text>
+<text x="480" y="165" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="30" fill="#141833">Landing</text>
+<text x="480" y="198" text-anchor="middle" font-family="Inter Tight, Arial, sans-serif" font-size="16" fill="#474B66">Oferta, permiso y medición</text>
+<rect x="690" y="40" width="250" height="190" rx="22" fill="#FFFFFF" stroke="rgba(20,24,51,.14)"/>
+<circle cx="815" cy="96" r="34" fill="#F8E6DE"/><text x="815" y="108" text-anchor="middle" font-size="32">🎯</text>
+<text x="815" y="165" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="30" fill="#141833">Retargeting</text>
+<text x="815" y="198" text-anchor="middle" font-family="Inter Tight, Arial, sans-serif" font-size="16" fill="#474B66">Instagram, Google, YouTube</text>
+<path d="M282 135H343M617 135H678" stroke="#F07A45" stroke-width="4" stroke-linecap="round"/><path d="M333 125l12 10-12 10M668 125l12 10-12 10" fill="none" stroke="#F07A45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
