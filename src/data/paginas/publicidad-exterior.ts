@@ -1,105 +1,115 @@
 // Copy: borrador propio (PROPUESTA, sin publicar; pendiente de revisión del equipo).
-// Keyword principal: agencia de publicidad exterior.
-// Secundarias: vallas publicitarias, mupis, publicidad en marquesinas, publicidad
-// en centros comerciales, DOOH (pantallas digitales), publicidad en transporte.
-// PENDIENTE de confirmar con el proveedor de soportes: tipos exactos, cobertura
-// por provincias y plazos. La cifra de «más de 2.000 puntos» la da el equipo.
+// Enfoque: campaña local 360 = publicidad exterior cerca del negocio + SEO local +
+// anuncios online en la misma zona, medido en conjunto.
+// Keyword principal: publicidad exterior local / publicidad local para negocios.
+// Secundarias: mupis y vallas cerca de tu negocio, SEO local, Google Business Profile,
+// anuncios geolocalizados, campaña de apertura, marketing local.
+// PENDIENTE de confirmar con el proveedor de soportes: tipos, cobertura en
+// localidades pequeñas, mínimos y plazos. La cifra de «más de 2.000 puntos» la da el equipo.
 import type { PaginaServicio } from '../tipos';
 
 export const pagina: PaginaServicio = {
   slug: 'publicidad-exterior',
-  title: 'Publicidad exterior: vallas, mupis y pantallas en toda España | EOS Studio',
-  description: 'Campañas de publicidad exterior con más de 2.000 puntos en todo el territorio español: vallas, mupis, marquesinas y pantallas digitales, conectadas con tu marketing online.',
+  title: 'Publicidad exterior y local: calle, Google y anuncios en tu zona | EOS Studio',
+  description: 'Campañas locales que unen publicidad exterior cerca de tu negocio, SEO local y anuncios en tu zona. Más de 2.000 puntos de publicidad en toda España, medidos en conjunto.',
   escena: 'publicidad-exterior',
   hero: {
-    h1: 'Publicidad exterior en <em>más de 2.000 puntos</em> de toda España',
+    h1: 'Que te vean en la calle y <em>te encuentren en Google</em>',
+    subtitulo: 'Publicidad exterior + SEO local + anuncios en tu zona',
     intro: [
-      'Vallas, mupis, marquesinas y pantallas digitales en la calle, en centros comerciales y en zonas de paso, para que tu marca se vea donde está tu cliente.',
-      'Elegimos las ubicaciones contigo, nos encargamos de la producción y la instalación, y conectamos la campaña con tu web, tus anuncios online y tu CRM para saber qué está aportando.',
+      'Ponemos tu marca en mupis, vallas y pantallas cerca de tu negocio, con una red de más de 2.000 puntos de publicidad en toda España.',
+      'Y nos aseguramos de que, cuando alguien te vea y te busque, encuentre tu ficha de Google cuidada, buenas reseñas y anuncios tuyos en el móvil. Una sola campaña, en tu zona, medida de principio a fin.',
     ],
-    cta: 'Pide una propuesta de ubicaciones',
+    cta: 'Pide una propuesta para tu zona',
   },
   bloques: [
     {
       tipo: 'problema',
-      titulo: 'Todo el mundo compite en la pantalla del móvil. <em>La calle sigue ahí</em>',
-      intro: 'Pocas agencias de marketing digital ofrecen publicidad exterior. Y muchas marcas la descartan porque la ven cara, difícil de gestionar o imposible de medir.',
+      titulo: 'Un cartel sin Google detrás <em>es dinero a medias</em>',
+      intro: 'Quien ve tu publicidad en la calle casi nunca escanea un QR. Te busca después: por tu nombre o con un «cerca de mí». Ahí se decide si la campaña da clientes.',
       puntos: [
-        'Tus anuncios online compiten con cientos de marcas en el mismo móvil y cada clic es más caro.',
-        'Abres una tienda, lanzas un producto o llegas a una ciudad nueva y necesitas que se note.',
-        'Has hecho exterior alguna vez, pero no supiste qué aportó a las ventas.',
-        'Gestionar soportes, diseño, impresión e instalación con varios proveedores te quita tiempo.',
+        'Inviertes en carteles o folletos, pero tu ficha de Google tiene pocas reseñas, fotos antiguas o el horario mal.',
+        'Haces anuncios online para toda la provincia cuando tus clientes están a diez minutos de tu local.',
+        'Abres un local nuevo y en el barrio aún no saben que existes.',
+        'Has hecho publicidad exterior alguna vez y no supiste qué te aportó.',
       ],
+    },
+    {
+      tipo: 'formula',
+      titulo: 'No vendemos carteles sueltos. <em>Los conectamos con tu marketing local.</em>',
+      texto: 'Combinamos **publicidad exterior cerca de tu negocio, SEO local y anuncios en la misma zona** para que cada impacto en la calle tenga continuidad en el móvil.',
+      formula: ['Calle', 'Google', 'Anuncios'],
+      resultado: 'Clientes en tu zona',
+      cierre: 'Te ven, te buscan y te encuentran.',
+      cta: 'Quiero una campaña local',
     },
     {
       tipo: 'enfoque',
-      titulo: 'Soportes para cada objetivo, <em>en todo el territorio</em>',
-      intro: 'Trabajamos con una red de más de 2.000 puntos de publicidad repartidos por España. Te proponemos la combinación que encaja con tu público, tu zona y tu presupuesto.',
+      titulo: 'Tres piezas que trabajan <em>en el mismo radio</em>',
+      intro: 'Definimos el área donde están tus clientes y concentramos ahí la inversión, en lugar de repartirla por toda la ciudad o la provincia.',
       items: [
-        { t: 'Vallas publicitarias', d: 'Gran formato en accesos a ciudades, carreteras y zonas de mucho tráfico para campañas de notoriedad.' },
-        { t: 'Mupis y marquesinas', d: 'Formato a pie de calle, a la altura de los ojos, ideal para comercio local, aperturas y promociones de barrio.' },
-        { t: 'Pantallas digitales (DOOH)', d: 'Anuncios en pantallas que permiten cambiar la creatividad por horario o día y lanzar campañas en pocos días.' },
-        { t: 'Centros comerciales y zonas de paso', d: 'Presencia donde la gente ya está comprando, cerca del punto de venta.' },
-        { t: 'Exterior conectado con digital', d: 'Códigos QR, landings propias y campañas online en la misma zona para medir visitas, búsquedas y contactos.' },
-      ],
-    },
-    {
-      tipo: 'paraQuien',
-      titulo: 'Publicidad exterior para <em>marcas que quieren que se las vea</em>',
-      intro: 'Te podemos ayudar si:',
-      puntos: [
-        'Abres una tienda, una clínica o una franquicia y quieres darte a conocer en la zona.',
-        'Lanzas un producto o una campaña y quieres sumar presencia física a la digital.',
-        'Tienes varios puntos de venta y necesitas campañas coordinadas en distintas ciudades.',
-        'Organizas un evento, una feria o una promoción con fecha concreta.',
+        { t: 'Publicidad exterior cerca de ti', d: 'Mupis, marquesinas, vallas y pantallas digitales en las calles y zonas de paso de tu barrio o tu ciudad, elegidos de una red de más de 2.000 puntos.' },
+        { t: 'SEO local', d: 'Ficha de Google Business Profile completa, reseñas, fotos y página de tu ubicación, para aparecer en el mapa y en las búsquedas «cerca de mí».' },
+        { t: 'Anuncios en tu zona', d: 'Google Ads y Meta Ads limitados a unos kilómetros de tu negocio, para volver a impactar en el móvil a quien ya ha visto tu cartel.' },
       ],
     },
     {
       tipo: 'proceso',
-      titulo: 'Cómo trabajamos: <em>del mapa a la calle</em>',
+      titulo: 'Cómo trabajamos: <em>primero la base, después la calle</em>',
       pasos: [
-        { t: 'Definimos objetivo y zona', d: 'Qué quieres conseguir, a quién quieres llegar, en qué ciudades o barrios y durante cuánto tiempo.' },
-        { t: 'Te proponemos ubicaciones', d: 'Seleccionamos soportes de nuestra red con su ubicación, formato, fechas disponibles y coste, para que decidas con todo delante.' },
-        { t: 'Creatividad, producción e instalación', d: 'Adaptamos el diseño a cada formato, gestionamos la impresión y coordinamos la instalación. Recibes fotos de cada soporte colocado.' },
-        { t: 'Medimos el impacto', d: 'Cruzamos la campaña con códigos QR, búsquedas de marca, visitas a la web y contactos en las zonas activas, y te lo contamos en un informe.' },
+        { t: 'Preparamos tu presencia local', d: 'Ponemos al día tu ficha de Google, tus reseñas y tu web, y dejamos lista la medición. Así nadie llega a una ficha descuidada.' },
+        { t: 'Elegimos zona y soportes', d: 'Te proponemos ubicaciones cerca de tu negocio con su formato, fechas y coste, y el radio de los anuncios online.' },
+        { t: 'Lanzamos la campaña', d: 'Diseño adaptado a cada soporte, impresión, instalación con fotos de cada punto y anuncios online activos en la misma zona y las mismas fechas.' },
+        { t: 'Medimos el resultado', d: 'Comparamos llamadas, solicitudes de ruta, búsquedas de tu marca y contactos antes y durante la campaña, y te lo contamos en un informe.' },
       ],
       cta: 'Solicita tu propuesta',
     },
     {
+      tipo: 'paraQuien',
+      titulo: 'Para negocios con <em>local físico</em>',
+      intro: 'Funciona especialmente bien si:',
+      puntos: [
+        'Abres un local, una clínica, un gimnasio o una franquicia y necesitas que la zona se entere.',
+        'Tienes varios puntos de venta y quieres campañas coordinadas en cada ciudad.',
+        'Lanzas una promoción o una temporada con fechas concretas.',
+        'Tus clientes vienen de un área cercana: barrio, ciudad o comarca.',
+      ],
+    },
+    {
       tipo: 'beneficios',
-      titulo: 'Lo que ganas con <em>una campaña en la calle</em>',
+      titulo: 'Lo que ganas con <em>una campaña local completa</em>',
       items: [
-        { t: 'Notoriedad que no se salta', d: 'Un anuncio exterior no se puede bloquear ni pasar con el dedo. Está ahí cada día, en el camino de tu cliente.' },
-        { t: 'Más rendimiento en lo digital', d: 'Quien te ha visto en la calle te busca después. Las campañas online en la misma zona suelen funcionar mejor.' },
-        { t: 'Un solo equipo para todo', d: 'Ubicaciones, diseño, producción, instalación y medición con un único interlocutor, conectado con el resto de tu marketing.' },
+        { t: 'Cada euro en la calle rinde más', d: 'Quien te ve y te busca encuentra una ficha cuidada, buenas reseñas y un anuncio tuyo, en lugar de a tu competencia.' },
+        { t: 'Inversión concentrada', d: 'Todo el presupuesto se queda en el radio donde están tus clientes, sin impactos que nunca van a venir.' },
+        { t: 'Resultados que se pueden ver', d: 'Llamadas, rutas hacia tu local, búsquedas de tu marca y contactos de la zona, comparados con el periodo anterior.' },
       ],
     },
     {
       tipo: 'garantias',
-      titulo: 'Publicidad exterior <em>sin sorpresas</em>',
+      titulo: 'Campañas locales <em>sin sorpresas</em>',
       puntos: [
-        { t: 'Propuesta por escrito', d: 'cada ubicación con su formato, fechas y coste antes de contratar nada.' },
-        { t: 'Prueba de instalación', d: 'fotos de cada soporte colocado y del estado durante la campaña.' },
-        { t: 'Costes separados', d: 'alquiler de soportes, producción y gestión, detallados en el presupuesto.' },
-        { t: 'Medición acordada', d: 'antes de empezar decidimos juntos cómo vamos a medir el resultado.' },
+        { t: 'Propuesta por escrito', d: 'cada ubicación con su formato, fechas y coste, y el plan online, antes de contratar.' },
+        { t: 'Prueba de instalación', d: 'fotos de cada soporte colocado y de su estado durante la campaña.' },
+        { t: 'Costes separados', d: 'soportes, producción, inversión en anuncios y gestión, detallados en el presupuesto.' },
+        { t: 'Cuentas a tu nombre', d: 'tu ficha de Google y tus cuentas publicitarias son tuyas, antes y después de la campaña.' },
       ],
     },
     {
       tipo: 'cta',
-      titulo: 'Pide una <em>propuesta de ubicaciones</em>',
-      texto: 'Cuéntanos qué quieres anunciar, en qué zonas y en qué fechas. Te enviamos una selección de soportes disponibles con su coste, sin compromiso.',
+      titulo: 'Pide una <em>propuesta para tu zona</em>',
+      texto: 'Dinos dónde está tu negocio, qué quieres anunciar y en qué fechas. Te enviamos los soportes disponibles cerca de ti y un plan para Google y redes, sin compromiso.',
       boton: 'Solicitar mi propuesta',
     },
   ],
   faq: {
-    titulo: 'Preguntas frecuentes sobre publicidad exterior',
+    titulo: 'Preguntas frecuentes sobre publicidad exterior y local',
     preguntas: [
-      { p: '¿Cuánto cuesta una campaña de publicidad exterior?', r: 'Depende del formato, la ciudad, la ubicación y la duración. Un mupi en una calle de barrio no cuesta lo mismo que una valla en el acceso a una gran ciudad. Por eso trabajamos con propuestas a medida: te enviamos los soportes disponibles con su coste para que elijas.' },
-      { p: '¿En qué zonas tenéis soportes?', r: 'Contamos con una red de más de 2.000 puntos de publicidad repartidos por el territorio español. Cuéntanos qué zonas te interesan y te decimos qué hay disponible en las fechas que necesitas.' },
-      { p: '¿Cuánto tiempo dura una campaña?', r: 'Lo habitual es contratar por catorcenas (periodos de dos semanas) o por meses. En pantallas digitales hay más flexibilidad y se pueden hacer campañas más cortas.' },
-      { p: '¿Os encargáis del diseño y la impresión?', r: 'Sí. Adaptamos la creatividad a cada formato, gestionamos la producción y coordinamos la instalación. Si ya tienes el diseño, lo preparamos para cada soporte.' },
-      { p: '¿Se puede medir la publicidad exterior?', r: 'No como un clic, pero sí mucho más de lo que se cree: códigos QR y landings propias, búsquedas de tu marca, visitas a la web y contactos desde las zonas donde está la campaña. Lo acordamos antes de empezar.' },
-      { p: '¿Con cuánta antelación hay que reservar?', r: 'Cuanto antes, mejor: las ubicaciones más buscadas se reservan con semanas de antelación, sobre todo en campañas de temporada. Con un mes de margen solemos tener buenas opciones.' },
+      { p: '¿Por qué combinar publicidad exterior con SEO local?', r: 'Porque la mayoría de la gente que ve un cartel no actúa en ese momento: te busca después en Google o en el mapa. Si tu ficha está incompleta o tiene pocas reseñas, parte de lo invertido en la calle se pierde. Por eso preparamos primero tu presencia local y después lanzamos la campaña.' },
+      { p: '¿Tenéis soportes cerca de mi negocio?', r: 'Trabajamos con una red de más de 2.000 puntos de publicidad repartidos por el territorio español. Dinos la dirección de tu negocio y te decimos qué hay disponible en tu zona y en las fechas que necesitas.' },
+      { p: '¿Cuánto cuesta una campaña local?', r: 'Depende del número de soportes, del formato, de la zona y de la duración, además de la inversión en anuncios online. Por eso trabajamos con propuestas a medida: te enviamos opciones con su coste para que elijas.' },
+      { p: '¿Cuánto dura una campaña?', r: 'La publicidad exterior suele contratarse por catorcenas (periodos de dos semanas) o por meses. La preparación de tu ficha de Google y tu web se hace antes y sigue sumando cuando la campaña termina.' },
+      { p: '¿Cómo se mide el resultado?', r: 'Comparamos los datos de tu ficha de Google (llamadas, solicitudes de ruta y visitas), las búsquedas de tu marca y los contactos de la zona antes y durante la campaña. Si quieres, añadimos códigos QR o códigos promocionales en los soportes.' },
+      { p: '¿Os encargáis del diseño y la instalación?', r: 'Sí. Adaptamos la creatividad a cada formato, gestionamos la impresión y coordinamos la instalación. Recibes fotos de cada soporte colocado.' },
     ],
   },
 };

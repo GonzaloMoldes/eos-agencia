@@ -202,7 +202,7 @@ const ESCENAS = {
     personaje(dafne, { x: 110, y: 486, mira: 1, brazoDel: 'sostiene', brazoTra: 'cadera', respira: 0,
       accesorio: ({ mano }) => A.tablet(mano[0] - 4, mano[1] - 20, 0.85, 'grafico') }) +
     personaje(leo, { x: 640, y: 488, mira: -1, brazoDel: 'saluda', brazoTra: 'reposo', escala: 0.86, respira: 0.8 }) +
-    A.bocadillo({ x: 24, y: 60, texto: ['+2.000', 'ubicaciones'], i: 0, icono: 'check' }),
+    A.bocadillo({ x: 24, y: 60, texto: ['Te ven y', 'te encuentran'], i: 0, icono: 'check' }),
   ),
 
   // 404: el analista busca con el pergamino.
