@@ -192,17 +192,19 @@ const ESCENAS = {
 
   // Publicidad exterior: una valla en la calle y puntos encendidos por todo el mapa.
   'publicidad-exterior': () => svg(
-    'Ilustración: una planificadora elige ubicaciones en su tablet mientras una valla publicitaria luce la campaña del cliente y aparecen puntos de publicidad por todo el territorio',
+    'Ilustración: una planificadora elige ubicaciones en su tablet mientras una valla y una pantalla digital lucen la campaña del cliente y aparecen puntos de publicidad por todo el territorio',
     fondo(1) +
     A.aurora(370, 300, 120) +
     A.suelo(360, 486, 660) +
-    A.valla(380, 486, 1) +
-    A.pin(560, 150, 0.42) + A.pin(615, 225, 0.32, 'esc-flota esc-c2') + A.pin(520, 92, 0.3, 'esc-flota esc-c3') +
+    A.valla(330, 486, 0.84) +
+    '<rect x="472" y="326" width="120" height="160" fill="#FFFFFF"/><rect x="532" y="326" width="60" height="160" fill="#EAE4F0" opacity=".7"/><rect x="466" y="318" width="132" height="10" rx="2" fill="#DCD5E6"/><rect x="486" y="352" width="16" height="20" rx="2" fill="#DCE6F2"/><rect x="512" y="352" width="16" height="20" rx="2" fill="#DCE6F2"/><rect x="538" y="352" width="16" height="20" rx="2" fill="#DCE6F2"/><rect x="564" y="352" width="16" height="20" rx="2" fill="#DCE6F2"/><rect x="486" y="390" width="16" height="20" rx="2" fill="#DCE6F2"/><rect x="512" y="390" width="16" height="20" rx="2" fill="#DCE6F2"/><rect x="538" y="390" width="16" height="20" rx="2" fill="#DCE6F2"/><rect x="564" y="390" width="16" height="20" rx="2" fill="#DCE6F2"/><rect x="486" y="428" width="16" height="20" rx="2" fill="#DCE6F2"/><rect x="512" y="428" width="16" height="20" rx="2" fill="#DCE6F2"/><rect x="538" y="428" width="16" height="20" rx="2" fill="#DCE6F2"/><rect x="564" y="428" width="16" height="20" rx="2" fill="#DCE6F2"/><rect x="519" y="458" width="26" height="28" rx="2" fill="#4A2E4C"/>' +
+    A.pantallaVideo(532, 314, 0.5) +
+    A.pin(615, 210, 0.3, 'esc-flota esc-c2') + A.pin(470, 120, 0.28, 'esc-flota esc-c3') +
     A.destello(250, 140, 0.7, 1) + A.destello(640, 120, 0.6, 2) +
-    personaje(dafne, { x: 110, y: 486, mira: 1, brazoDel: 'sostiene', brazoTra: 'cadera', respira: 0,
+    personaje(dafne, { x: 92, y: 486, mira: 1, brazoDel: 'sostiene', brazoTra: 'cadera', respira: 0,
       accesorio: ({ mano }) => A.tablet(mano[0] - 4, mano[1] - 20, 0.85, 'grafico') }) +
-    personaje(leo, { x: 640, y: 488, mira: -1, brazoDel: 'saluda', brazoTra: 'reposo', escala: 0.86, respira: 0.8 }) +
-    A.bocadillo({ x: 24, y: 60, texto: ['Te ven y', 'te encuentran'], i: 0, icono: 'check' }),
+    personaje(leo, { x: 655, y: 488, mira: -1, brazoDel: 'saluda', brazoTra: 'reposo', escala: 0.86, respira: 0.8 }) +
+    A.bocadillo({ x: 24, y: 60, texto: ['Calle y móvil,', 'conectados'], i: 0, icono: 'check' }),
   ),
 
   // 404: el analista busca con el pergamino.

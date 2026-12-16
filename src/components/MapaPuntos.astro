@@ -1,5 +1,5 @@
 ---
-// Mapa de España con puntos de publicidad exterior (ilustrativo: las chinchetas
+// Mapa de España con vallas y pantallas (una de cada tres) de publicidad exterior (ilustrativo: las chinchetas
 // marcan zonas con soportes, no ubicaciones exactas). Silueta generada con
 // world-atlas (Natural Earth, dominio público), proyectada a mano; Canarias en
 // recuadro abajo a la izquierda.
@@ -8,7 +8,7 @@ const PT = 'M47.7 133.6L52.2 129.5L56.5 126.8L58.8 125.8L68.8 123.1L71.2 121.8L7
 const PUNTOS: [number, number][] = [[281, 225], [551, 167], [434, 282], [176, 407], [317, 54], [65, 48], [248, 447], [411, 151], [399, 371], [573, 276], [161, 609], [118, 588], [50, 116], [234, 151], [183, 48], [429, 349], [286, 419], [376, 81], [277, 42], [131, 317], [191, 192], [158, 282], [266, 258], [480, 153], [509, 183], [449, 251], [338, 440], [162, 458], [132, 414], [271, 311], [366, 311], [195, 94], [281, 110], [339, 102], [581, 131], [277, 384], [104, 69], [59, 77], [517, 315], [353, 246], [400, 230], [432, 122], [329, 79], [360, 51], [306, 212], [262, 193], [187, 160], [243, 129], [232, 377], [90, 110], [235, 210], [338, 144], [160, 315]];
 ---
 <figure class="mapa aparece">
-  <svg viewBox="0 0 680 660" role="img" aria-label="Mapa de España con puntos de publicidad exterior repartidos por la península, Baleares y Canarias">
+  <svg viewBox="0 0 680 660" role="img" aria-label="Mapa de España con vallas y pantallas de publicidad exterior repartidas por la península, Baleares y Canarias">
     <path d={PT} class="mapa-pt" />
     <path d={ES} class="mapa-es" />
     <rect x="4" y="500" width="282" height="150" rx="14" class="mapa-recuadro" />
@@ -16,8 +16,17 @@ const PUNTOS: [number, number][] = [[281, 225], [551, 167], [434, 282], [176, 40
       <g class="mapa-pin" style={`--i:${i}`} transform={`translate(${x} ${y})`}>
         <circle r="10" class="mapa-onda" />
         <path d="M-1.6 0V-11M1.6 0V-11" class="mapa-pata" />
-        <rect x="-9" y="-21" width="18" height="11" rx="1.6" class="mapa-valla" />
-        <rect x="-6.2" y="-18.4" width="12.4" height="5.8" rx=".8" class="mapa-anuncio" />
+        {i % 3 === 2 ? (
+          <>
+            <rect x="-8" y="-24" width="16" height="14" rx="2.2" class="mapa-valla" />
+            <path d="M-2.4 -20.6L3.2 -17 -2.4 -13.4Z" class="mapa-anuncio" />
+          </>
+        ) : (
+          <>
+            <rect x="-9" y="-21" width="18" height="11" rx="1.6" class="mapa-valla" />
+            <rect x="-6.2" y="-18.4" width="12.4" height="5.8" rx=".8" class="mapa-anuncio" />
+          </>
+        )}
       </g>
     ))}
   </svg>
