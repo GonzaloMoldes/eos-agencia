@@ -1,0 +1,62 @@
+---
+// Página oculta: se llega desde el CTA de un artículo («herramienta: ficha-producto»
+// en su cabecera). Lleva noindex y no está en el menú, el sitemap ni llms.txt. No se
+// bloquea en robots.txt: ahí se vería la dirección y Google no podría leer el noindex.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AuroraFondo from '../components/AuroraFondo.astro';
+import TestFicha from '../components/TestFicha.astro';
+import Faq from '../components/Faq.astro';
+import { BASE_URL } from '../lib/seo';
+
+const miramos = [
+  { t: 'Si explica bien el producto', d: 'Nombre concreto, descripción suficiente, características en lista y número de fotos.' },
+  { t: 'Si pone fácil comprar', d: 'Precio visible, botón de compra, gastos y plazo de envío, adaptación al móvil y peso de la página.' },
+  { t: 'Si da confianza', d: 'Política de devoluciones, opiniones de clientes y una forma rápida de preguntar.' },
+  { t: 'Si Google la entiende', d: 'Datos estructurados de producto con precio, stock, envío y devoluciones, y textos alternativos de las fotos.' },
+];
+const preguntas = [
+  { p: '¿Qué ficha de producto debo revisar?', r: 'La que más visitas recibe y menos vende. Lo ves en Google Analytics o en el panel de tu tienda. Si no lo sabes, empieza por tu producto estrella.' },
+  { p: '¿Funciona con Shopify, WooCommerce, PrestaShop…?', r: 'Sí. Leemos la ficha como la recibe un navegador, sea cual sea la plataforma. Si tu tienda pinta el producto con JavaScript, te lo diremos: también le pasa a Google.' },
+  { p: 'Si mi ficha sale bien, ¿por qué no vendo?', r: 'Porque la ficha es solo una parte. También cuentan el tráfico que llega, el precio frente a la competencia y el proceso de pago, que este test no ve. Lo revisamos contigo en el [diagnóstico gratuito](/diagnostico/).' },
+  { p: '¿Guardáis mi web o mis datos?', r: 'Para ver el resultado no pedimos ningún dato. Si quieres el informe con las soluciones, usamos tu nombre y tu correo para enviártelo. Está explicado en la [política de privacidad](/legal/privacidad/).' },
+];
+const schema = {
+  '@context': 'https://schema.org', '@type': 'WebApplication',
+  name: 'Test de ficha de producto', url: `${BASE_URL}/test-ficha-producto/`,
+  applicationCategory: 'BusinessApplication', operatingSystem: 'Web', inLanguage: 'es',
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
+  provider: { '@id': `${BASE_URL}/#organization` },
+};
+---
+<BaseLayout
+  title="Test gratuito de ficha de producto: ¿por qué no vende? | EOS Studio"
+  description="Pega la dirección de un producto de tu tienda online y descubre gratis qué frena la compra: precio, envío, fotos, opiniones, móvil y datos para Google."
+  schema={schema}
+  noindex
+>
+  <section class="hero contenedor hero--simple">
+    <AuroraFondo />
+    <div class="hero-texto">
+      <span class="eyebrow"><span class="letra letra--sin">✦</span>Test gratuito</span>
+      <h1>¿Por qué tu ficha de producto <em>no vende</em>?</h1>
+      <p class="lead">Pega la dirección de un producto. Revisamos la ficha como lo haría un cliente con prisa y te decimos qué le frena.</p>
+    </div>
+  </section>
+  <section class="seccion seccion--sin-arriba">
+    <div class="contenedor"><TestFicha /></div>
+  </section>
+  <section class="seccion seccion--piedra">
+    <div class="contenedor">
+      <div class="cabecera-seccion"><h2>Qué <em>comprobamos</em></h2></div>
+      <div class="miramos">
+        {miramos.map((m) => <div><h3>{m.t}</h3><p>{m.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+  <Faq titulo="Dudas sobre el test" preguntas={preguntas} letra="✦" />
+</BaseLayout>
+<style>
+  .miramos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px 48px;}
+  .miramos div{border-top:1px solid var(--linea-2);padding-top:18px;display:grid;gap:8px;align-content:start;}
+  .miramos p{color:var(--tinta-2);}
+</style>

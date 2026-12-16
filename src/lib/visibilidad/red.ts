@@ -53,6 +53,19 @@ export function normalizar(entrada: string): string | null {
   return `https://${u.hostname}/`;
 }
 
+/** Dirección completa de una página concreta (ficha de producto): conserva ruta y
+ *  parámetros, quita el ancla y fuerza https. null si no vale. */
+export function normalizarPagina(entrada: string): string | null {
+  const s = entrada.trim();
+  if (!s || s.length > 600 || /\s/.test(s)) return null;
+  let u: URL;
+  try { u = new URL(/^[a-z][a-z\d+.-]*:\/\//i.test(s) ? s : `https://${s}`); } catch { return null; }
+  if (!urlValida(u)) return null;
+  u.protocol = 'https:';
+  u.hash = '';
+  return u.href;
+}
+
 function urlValida(u: URL): boolean {
   if (u.protocol !== 'https:' && u.protocol !== 'http:') return false;
   if (u.port || u.username || u.password) return false;   // solo 80 y 443

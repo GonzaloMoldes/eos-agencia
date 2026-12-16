@@ -73,7 +73,7 @@ export function leerPagina(html: string): Pagina {
 }
 
 /** Aplana @graph, listas y objetos anidados. */
-function objetos(raiz: unknown): Record<string, unknown>[] {
+export function objetos(raiz: unknown): Record<string, unknown>[] {
   const salida: Record<string, unknown>[] = [];
   const pila: { x: unknown; n: number }[] = [{ x: raiz, n: 0 }];
   while (pila.length && salida.length < 500) {

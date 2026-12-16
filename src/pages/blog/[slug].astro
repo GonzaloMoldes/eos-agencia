@@ -55,7 +55,7 @@ const schema = {
         {d.actualizado && <>{' · actualizado el '}<time datetime={d.actualizado.toISOString()}>{fechaLarga(d.actualizado)}</time></>}
         {` · ${minutosLectura(entrada.body)} min de lectura`}
       </p>
-      {d.herramienta === 'visibilidad-ia' && <CtaTest variante="cabecera" />}
+      {d.herramienta && <CtaTest variante="cabecera" herramienta={d.herramienta} />}
       {rec && <p><a class="btn btn--aurora" href="#descarga">Descarga gratis: {rec.titulo} <span class="flecha">→</span></a></p>}
     </div>
   </section>
@@ -70,7 +70,7 @@ const schema = {
       )}
       <article class="prosa-larga">
         <Content />
-        {d.herramienta === 'visibilidad-ia' && <CtaTest variante="final" />}
+        {d.herramienta && <CtaTest variante="final" herramienta={d.herramienta} />}
         {rec && <DescargaRecurso recurso={rec} />}
       </article>
     </div>

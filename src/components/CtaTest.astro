@@ -1,36 +1,54 @@
 ---
-// CTA de un artículo hacia el test de visibilidad en la IA (página oculta).
+// CTA de un artículo hacia un test gratuito (página oculta).
 // variante 'cabecera': aviso destacado en el hero que lleva al bloque final.
 // variante 'final': bloque grande al terminar el artículo, con campo para la web
 // (el test la recibe en ?web= y arranca solo).
-interface Props { variante?: 'cabecera' | 'final' }
-const { variante = 'final' } = Astro.props;
-const miramos = ['Si los bots de la IA pueden entrar en tu web', 'Si entienden quién eres y qué haces', 'Si pueden comprobar que eres de fiar', 'Si respondes a lo que pregunta tu cliente'];
+interface Props { variante?: 'cabecera' | 'final'; herramienta?: 'visibilidad-ia' | 'ficha-producto' }
+const { variante = 'final', herramienta = 'visibilidad-ia' } = Astro.props;
+const TEXTOS = {
+  'visibilidad-ia': {
+    nombre: 'Test de visibilidad en la IA', ruta: '/test-visibilidad-ia/', evento: 'cta_test_visibilidad',
+    aviso: 'Al final del artículo tienes un test gratuito para comprobar en segundos si la IA puede leer, entender y citar tu web.',
+    sello: 'Test gratuito de visibilidad en la IA', titulo: '¿Qué le impide a la IA', em: 'recomendar tu marca',
+    lead: 'Has leído la teoría. Ahora compruébalo con tu web: escribe la dirección y en unos segundos verás qué la frena.',
+    lista: ['Si los bots de la IA pueden entrar en tu web', 'Si entienden quién eres y qué haces', 'Si pueden comprobar que eres de fiar', 'Si respondes a lo que pregunta tu cliente'],
+    placeholder: 'tuempresa.es', etiqueta: 'Tu web',
+  },
+  'ficha-producto': {
+    nombre: 'Test de ficha de producto', ruta: '/test-ficha-producto/', evento: 'cta_test_ficha',
+    aviso: 'Al final del artículo tienes un test gratuito para revisar en segundos una ficha de producto de tu tienda.',
+    sello: 'Test gratuito de ficha de producto', titulo: '¿Qué frena la compra en', em: 'tu ficha de producto',
+    lead: 'Pega la dirección del producto que más visitas tiene y menos vende. En unos segundos verás qué le falta para vender.',
+    lista: ['Precio, envío y botón de compra a la vista', 'Fotos, descripción y características', 'Devoluciones, opiniones y ayuda', 'Si Google entiende el producto'],
+    placeholder: 'tutienda.es/producto/…', etiqueta: 'Dirección de un producto',
+  },
+}[herramienta];
+const miramos = TEXTOS.lista;
 ---
 {variante === 'cabecera' ? (
-  <aside class="ctat ctat--cabecera" aria-label="Test de visibilidad en la IA">
+  <aside class="ctat ctat--cabecera" aria-label={TEXTOS.nombre} data-evento={TEXTOS.evento}>
     <p class="ctat-sello"><span aria-hidden="true">✦</span> No te lo pierdas</p>
-    <p class="ctat-titulo">Al final del artículo tienes un test gratuito para comprobar en segundos si la IA puede leer, entender y citar tu web.</p>
+    <p class="ctat-titulo">{TEXTOS.aviso}</p>
     <a class="btn btn--aurora" href="#test-ia" data-cta="test_cabecera">Ir al test gratis <span class="flecha">↓</span></a>
   </aside>
 ) : (
-  <aside class="ctat ctat--final" id="test-ia" aria-labelledby="ctat-t">
-    <p class="ctat-sello"><span aria-hidden="true">✦</span> Test gratuito de visibilidad en la IA</p>
-    <h2 id="ctat-t">¿Qué le impide a la IA <em>recomendar tu marca</em>?</h2>
-    <p class="ctat-lead">Has leído la teoría. Ahora compruébalo con tu web: escribe la dirección y en unos segundos verás qué la frena.</p>
+  <aside class="ctat ctat--final" id="test-ia" aria-labelledby="ctat-t" data-evento={TEXTOS.evento}>
+    <p class="ctat-sello"><span aria-hidden="true">✦</span> {TEXTOS.sello}</p>
+    <h2 id="ctat-t">{TEXTOS.titulo} <em>{TEXTOS.em}</em>?</h2>
+    <p class="ctat-lead">{TEXTOS.lead}</p>
     <ul class="ctat-lista">{miramos.map((m) => <li>{m}</li>)}</ul>
-    <form class="ctat-form" action="/test-visibilidad-ia/#test" method="get" data-cta="test_final">
-      <label class="sr" for="ctat-web-f">Tu web</label>
-      <input id="ctat-web-f" name="web" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="tuempresa.es">
+    <form class="ctat-form" action={`${TEXTOS.ruta}#test`} method="get" data-cta="test_final">
+      <label class="sr" for="ctat-web-f">{TEXTOS.etiqueta}</label>
+      <input id="ctat-web-f" name="web" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder={TEXTOS.placeholder}>
       <button class="btn btn--aurora" type="submit">Hacer el test gratis <span class="flecha">→</span></button>
     </form>
     <p class="ctat-nota">Gratis · sin dejar tus datos · resultado al instante</p>
   </aside>
 )}
 <script>
-  const ev = (posicion?: string) => (window as any).eosEvento?.('cta_test_visibilidad', { posicion, pagina: location.pathname });
-  document.querySelectorAll<HTMLFormElement>('.ctat-form').forEach((f) => f.addEventListener('submit', () => ev(f.dataset.cta)));
-  document.querySelectorAll<HTMLAnchorElement>('a[data-cta]').forEach((a) => a.addEventListener('click', () => ev(a.dataset.cta)));
+  const ev = (el: HTMLElement) => (window as any).eosEvento?.(el.closest<HTMLElement>('.ctat')?.dataset.evento ?? 'cta_test', { posicion: el.dataset.cta, pagina: location.pathname });
+  document.querySelectorAll<HTMLFormElement>('.ctat-form').forEach((f) => f.addEventListener('submit', () => ev(f)));
+  document.querySelectorAll<HTMLAnchorElement>('.ctat a[data-cta]').forEach((a) => a.addEventListener('click', () => ev(a)));
 </script>
 <style>
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
