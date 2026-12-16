@@ -40,7 +40,7 @@ export const SERVICIOS: Servicio[] = [
   { slug: 'seo-ecommerce', nombre: 'SEO y GEO para ecommerce', resumen: 'Categorías y fichas de producto en Google y en las respuestas de la IA.', categoria: 'posicionamiento', publicado: true },
   { slug: 'seo-youtube', nombre: 'SEO para YouTube', resumen: 'Canal y vídeos optimizados para el segundo buscador del mundo.', categoria: 'posicionamiento', publicado: true },
   { slug: 'publicidad-digital', nombre: 'Publicidad digital', resumen: 'Campañas en Google, Meta y LinkedIn medidas desde el primer euro.', categoria: 'posicionamiento', publicado: true },
-  { slug: 'publicidad-exterior', nombre: 'Publicidad exterior', resumen: 'Mupis y vallas cerca de tu negocio, SEO local y anuncios en tu zona.', categoria: 'posicionamiento', publicado: true },
+  { slug: 'publicidad-exterior', nombre: 'Campañas de proximidad', resumen: 'Publicidad exterior cerca de tu negocio, SEO local y anuncios en tu zona.', categoria: 'posicionamiento', publicado: true },
   { slug: 'seo-pinterest', nombre: 'SEO para Pinterest', resumen: 'Pines y tableros que captan tráfico durante meses.', categoria: 'posicionamiento', publicado: false },
   { slug: 'chatgpt-ads', nombre: 'ChatGPT Ads', resumen: 'Publicidad en asistentes de IA, medida desde el primer euro.', categoria: 'posicionamiento', publicado: false },
   { slug: 'seo-marca-blanca', nombre: 'SEO en marca blanca', resumen: 'Ejecutamos el SEO de tus clientes con tu marca, no la nuestra.', categoria: 'posicionamiento', publicado: false },

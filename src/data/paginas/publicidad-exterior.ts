@@ -1,4 +1,6 @@
 // Copy: borrador propio (PROPUESTA, sin publicar; pendiente de revisión del equipo).
+// Nombre comercial: «Campañas de proximidad» (la URL mantiene «publicidad-exterior»,
+// que es lo que se busca).
 // Enfoque: campaña local 360 = publicidad exterior cerca del negocio + SEO local +
 // anuncios online en la misma zona, medido en conjunto.
 // Keyword principal: publicidad exterior local / publicidad local para negocios.
@@ -10,15 +12,15 @@ import type { PaginaServicio } from '../tipos';
 
 export const pagina: PaginaServicio = {
   slug: 'publicidad-exterior',
-  title: 'Publicidad exterior y local: calle, Google y anuncios en tu zona | EOS Studio',
-  description: 'Campañas locales que unen publicidad exterior cerca de tu negocio, SEO local y anuncios en tu zona. Más de 2.000 puntos de publicidad en toda España, medidos en conjunto.',
+  title: 'Campañas de proximidad: publicidad exterior y local | EOS Studio',
+  description: 'Campañas de proximidad: publicidad exterior cerca de tu negocio, SEO local y anuncios en tu zona. Más de 2.000 puntos de publicidad en toda España, medidos en conjunto.',
   escena: 'publicidad-exterior',
   hero: {
     h1: 'Que te vean en la calle y <em>te encuentren en Google</em>',
-    subtitulo: 'Publicidad exterior + SEO local + anuncios en tu zona',
+    subtitulo: 'Campañas de proximidad: publicidad exterior + SEO local + anuncios en tu zona',
     intro: [
       'Ponemos tu marca en mupis, vallas y pantallas cerca de tu negocio, con una red de más de 2.000 puntos de publicidad en toda España.',
-      'Y nos aseguramos de que, cuando alguien te vea y te busque, encuentre tu ficha de Google cuidada, buenas reseñas y anuncios tuyos en el móvil. Una sola campaña, en tu zona, medida de principio a fin.',
+      'Y nos aseguramos de que, cuando alguien te vea y te busque, encuentre tu ficha de Google cuidada, buenas reseñas y anuncios tuyos en el móvil. Una sola campaña de proximidad, en tu zona, medida de principio a fin.',
     ],
     cta: 'Pide una propuesta para tu zona',
   },
@@ -41,7 +43,7 @@ export const pagina: PaginaServicio = {
       formula: ['Calle', 'Google', 'Anuncios'],
       resultado: 'Clientes en tu zona',
       cierre: 'Te ven, te buscan y te encuentran.',
-      cta: 'Quiero una campaña local',
+      cta: 'Quiero una campaña de proximidad',
     },
     {
       tipo: 'enfoque',
@@ -77,7 +79,7 @@ export const pagina: PaginaServicio = {
     },
     {
       tipo: 'beneficios',
-      titulo: 'Lo que ganas con <em>una campaña local completa</em>',
+      titulo: 'Lo que ganas con <em>una campaña de proximidad</em>',
       items: [
         { t: 'Cada euro en la calle rinde más', d: 'Quien te ve y te busca encuentra una ficha cuidada, buenas reseñas y un anuncio tuyo, en lugar de a tu competencia.' },
         { t: 'Inversión concentrada', d: 'Todo el presupuesto se queda en el radio donde están tus clientes, sin impactos que nunca van a venir.' },
@@ -86,7 +88,7 @@ export const pagina: PaginaServicio = {
     },
     {
       tipo: 'garantias',
-      titulo: 'Campañas locales <em>sin sorpresas</em>',
+      titulo: 'Campañas de proximidad <em>sin sorpresas</em>',
       puntos: [
         { t: 'Propuesta por escrito', d: 'cada ubicación con su formato, fechas y coste, y el plan online, antes de contratar.' },
         { t: 'Prueba de instalación', d: 'fotos de cada soporte colocado y de su estado durante la campaña.' },
@@ -102,11 +104,12 @@ export const pagina: PaginaServicio = {
     },
   ],
   faq: {
-    titulo: 'Preguntas frecuentes sobre publicidad exterior y local',
+    titulo: 'Preguntas frecuentes sobre campañas de proximidad',
     preguntas: [
       { p: '¿Por qué combinar publicidad exterior con SEO local?', r: 'Porque la mayoría de la gente que ve un cartel no actúa en ese momento: te busca después en Google o en el mapa. Si tu ficha está incompleta o tiene pocas reseñas, parte de lo invertido en la calle se pierde. Por eso preparamos primero tu presencia local y después lanzamos la campaña.' },
       { p: '¿Tenéis soportes cerca de mi negocio?', r: 'Trabajamos con una red de más de 2.000 puntos de publicidad repartidos por el territorio español. Dinos la dirección de tu negocio y te decimos qué hay disponible en tu zona y en las fechas que necesitas.' },
-      { p: '¿Cuánto cuesta una campaña local?', r: 'Depende del número de soportes, del formato, de la zona y de la duración, además de la inversión en anuncios online. Por eso trabajamos con propuestas a medida: te enviamos opciones con su coste para que elijas.' },
+      { p: '¿Qué es una campaña de proximidad?', r: 'Es una campaña que concentra toda la inversión en la zona donde están tus clientes: publicidad exterior cerca de tu negocio (mupis, marquesinas, vallas o pantallas), tu ficha de Google y tus reseñas al día, y anuncios en Google y redes sociales limitados a unos kilómetros de tu local. Las tres piezas se lanzan juntas y se miden juntas.' },
+      { p: '¿Cuánto cuesta una campaña de proximidad?', r: 'Depende del número de soportes, del formato, de la zona y de la duración, además de la inversión en anuncios online. Por eso trabajamos con propuestas a medida: te enviamos opciones con su coste para que elijas.' },
       { p: '¿Cuánto dura una campaña?', r: 'La publicidad exterior suele contratarse por catorcenas (periodos de dos semanas) o por meses. La preparación de tu ficha de Google y tu web se hace antes y sigue sumando cuando la campaña termina.' },
       { p: '¿Cómo se mide el resultado?', r: 'Comparamos los datos de tu ficha de Google (llamadas, solicitudes de ruta y visitas), las búsquedas de tu marca y los contactos de la zona antes y durante la campaña. Si quieres, añadimos códigos QR o códigos promocionales en los soportes.' },
       { p: '¿Os encargáis del diseño y la instalación?', r: 'Sí. Adaptamos la creatividad a cada formato, gestionamos la impresión y coordinamos la instalación. Recibes fotos de cada soporte colocado.' },
