@@ -190,6 +190,21 @@ const ESCENAS = {
     A.bocadillo({ x: 470, y: 40, texto: ['Una tarea', 'menos'], i: 1, suave: true, cola: 'der', icono: 'check' }),
   ),
 
+  // Publicidad exterior: una valla en la calle y puntos encendidos por todo el mapa.
+  'publicidad-exterior': () => svg(
+    'Ilustración: una planificadora elige ubicaciones en su tablet mientras una valla publicitaria luce la campaña del cliente y aparecen puntos de publicidad por todo el territorio',
+    fondo(1) +
+    A.aurora(370, 300, 120) +
+    A.suelo(360, 486, 660) +
+    A.valla(380, 486, 1) +
+    A.pin(560, 150, 0.42) + A.pin(615, 225, 0.32, 'esc-flota esc-c2') + A.pin(520, 92, 0.3, 'esc-flota esc-c3') +
+    A.destello(250, 140, 0.7, 1) + A.destello(640, 120, 0.6, 2) +
+    personaje(dafne, { x: 110, y: 486, mira: 1, brazoDel: 'sostiene', brazoTra: 'cadera', respira: 0,
+      accesorio: ({ mano }) => A.tablet(mano[0] - 4, mano[1] - 20, 0.85, 'grafico') }) +
+    personaje(leo, { x: 640, y: 488, mira: -1, brazoDel: 'saluda', brazoTra: 'reposo', escala: 0.86, respira: 0.8 }) +
+    A.bocadillo({ x: 24, y: 60, texto: ['+2.000', 'ubicaciones'], i: 0, icono: 'check' }),
+  ),
+
   // 404: el analista busca con el pergamino.
   '404': () => svg(
     'Ilustración: un consultor mira desconcertado un pergamino junto a una columna',

@@ -275,3 +275,21 @@ export const mesaAlta = (x, y, s = 1) =>
 
 export const flecha = (d, clase = 'esc-traza') =>
   `<path class="${clase}" pathLength="1" d="${d}" fill="none" stroke="${LINEA}" stroke-width="2.6" stroke-dasharray="0.02 0.03" stroke-linecap="round"/>`;
+
+// Valla publicitaria sobre dos patas, con un anuncio de sol naciente.
+export function valla(x, y, s = 1) {
+  const id = nuevoId('valla');
+  return `<g transform="translate(${x} ${y}) scale(${s})">` +
+    `<defs><clipPath id="${id}"><rect x="-148" y="-278" width="296" height="136" rx="4"/></clipPath></defs>` +
+    `<path d="M-70 0V-150M70 0V-150" stroke="${NOCHE}" stroke-width="10" stroke-linecap="round"/>` +
+    `<path d="M-70 -60L70 -120M70 -60L-70 -120" stroke="${NOCHE}" stroke-width="4" opacity=".5"/>` +
+    `<rect x="-160" y="-290" width="320" height="160" rx="8" fill="${NOCHE}"/>` +
+    `<rect x="-148" y="-278" width="296" height="136" rx="4" fill="#FBF1E6"/>` +
+    `<g clip-path="url(#${id})"><circle cx="70" cy="-162" r="54" fill="${CORAL}" opacity=".9"/><circle cx="70" cy="-162" r="34" fill="${AZAFRAN}"/>` +
+    `<rect x="-148" y="-162" width="296" height="20" fill="#F3D9C4"/></g>` +
+    `<path d="M-126 -248h120M-126 -226h84" stroke="${NOCHE}" stroke-width="10" stroke-linecap="round"/>` +
+    `<rect x="-126" y="-200" width="70" height="22" rx="11" fill="${CORAL}"/>` +
+    `<path d="M-150 -130h300" stroke="${NOCHE}" stroke-width="6"/>` +
+    `<path d="M-110 -130v-8M0 -130v-8M110 -130v-8" stroke="${AZAFRAN}" stroke-width="6" stroke-linecap="round"/>` +
+    `</g>`;
+}
