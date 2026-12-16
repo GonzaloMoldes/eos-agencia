@@ -56,6 +56,16 @@ export const pagina: PaginaServicio = {
       ],
     },
     {
+      tipo: 'mapa',
+      titulo: 'Más de 2.000 puntos <em>repartidos por toda España</em>',
+      intro: 'Vallas, mupis, marquesinas y pantallas en capitales, ciudades medianas y zonas de paso. Dinos dónde está tu negocio y te enviamos los soportes disponibles a tu alrededor.',
+      cifras: [
+        { t: '+2.000', d: 'puntos de publicidad exterior en nuestra red.' },
+        { t: '3', d: 'piezas en el mismo radio: calle, Google y anuncios en tu zona.' },
+        { t: '1', d: 'solo equipo para ubicaciones, diseño, instalación y medición.' },
+      ],
+    },
+    {
       tipo: 'proceso',
       titulo: 'Cómo trabajamos: <em>primero la base, después la calle</em>',
       pasos: [

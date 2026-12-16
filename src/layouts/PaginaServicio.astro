@@ -23,7 +23,7 @@ const ETIQUETAS: Record<string, string> = {
   problema: 'El problema', enfoque: 'El enfoque', paraQuien: 'Para quién', zona: 'Dónde trabajamos',
   planes: 'Planes', extras: 'Servicios puntuales', proceso: 'Método', beneficios: 'Lo que ganas',
   garantias: 'Transparencia', pilares: 'Cómo trabajamos', logros: 'Qué conseguimos', formula: 'Por qué EOS',
-  ayuda: 'En qué te ayudamos', cta: 'Hablemos',
+  ayuda: 'En qué te ayudamos', mapa: 'Dónde estamos', cta: 'Hablemos',
 };
 const ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
@@ -33,6 +33,7 @@ const tienePlanes = pagina.bloques.some((b) => b.tipo === 'planes' || b.tipo ===
 const relacionados = SERVICIOS.filter((x) => x.publicado && x.slug !== s.slug).slice(0, 3);
 let n = 0;
 const letra = () => LETRAS[n++ % LETRAS.length];
+import MapaPuntos from '../components/MapaPuntos.astro';
 ---
 <BaseLayout
   title={pagina.title}
@@ -92,6 +93,15 @@ const letra = () => LETRAS[n++ % LETRAS.length];
         <section class="seccion seccion--piedra"><div class="contenedor dos-col">
           {cab()}
           <ul class="lista-sol aparece">{b.puntos.map((p) => <li set:html={md(p)} />)}</ul>
+        </div></section>
+      );
+      case 'mapa': return (
+        <section class="seccion"><div class="contenedor dos-col mapa-col">
+          <div>
+            {cab()}
+            <dl class="mapa-cifras aparece">{b.cifras.map((c) => <div><dt>{c.t}</dt><dd set:html={md(c.d)} /></div>)}</dl>
+          </div>
+          <MapaPuntos />
         </div></section>
       );
       case 'zona': return (
@@ -239,6 +249,12 @@ const letra = () => LETRAS[n++ % LETRAS.length];
 
   .dos-col{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start;}
   .dos-col .cabecera-seccion{margin-bottom:0;position:sticky;top:110px;}
+  .mapa-col{align-items:center;}
+  .mapa-col .cabecera-seccion{position:static;}
+  .mapa-cifras{display:grid;gap:14px;margin-top:28px;}
+  .mapa-cifras div{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:baseline;padding-top:14px;border-top:1px solid var(--linea);}
+  .mapa-cifras dt{font-family:var(--serif);font-size:2.2rem;line-height:1;background:var(--degradado);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .mapa-cifras dd{margin:0;color:var(--tinta-2);}
   @media (max-width:900px){ .dos-col{grid-template-columns:1fr;gap:32px;} .dos-col .cabecera-seccion{position:static;} }
 
   .dolores{list-style:none;display:grid;gap:0;border-top:1px solid var(--linea);}

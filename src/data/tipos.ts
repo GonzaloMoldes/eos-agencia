@@ -43,6 +43,7 @@ export type Bloque = (
   | { tipo: 'logros'; titulo: string; items: Item[]; cta?: string }
   | { tipo: 'formula'; titulo: string; texto: string; formula: string[]; resultado: string; cierre: string; cta?: string }
   | { tipo: 'ayuda'; titulo: string; items: Item[] }
+  | { tipo: 'mapa'; titulo: string; intro?: string; cifras: Item[] }
   | { tipo: 'cta'; titulo: string; texto: string; boton: string; nota?: string }
 ) & { etiqueta?: string }; // etiqueta: sustituye el antetítulo por defecto del bloque
 
