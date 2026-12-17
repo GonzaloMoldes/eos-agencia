@@ -70,6 +70,36 @@ export const pagina: PaginaServicio = {
       ],
     },
     {
+      tipo: 'planes',
+      titulo: 'Precios claros <em>por emplazamiento</em>',
+      intro: 'Pagas cada valla, mupi o pantalla por meses, y la creatividad una sola vez. Sin sorpresas.',
+      planes: [
+        {
+          nombre: 'Emplazamiento', precio: '230 €', periodo: '/mes',
+          paraQuien: 'Por cada valla, mupi o pantalla de nuestra red que elijas.',
+          objetivo: 'que tu marca esté a la vista cerca de tu negocio durante toda la campaña.',
+          incluye: [
+            'Un soporte en la ubicación que elijas.',
+            'Propuesta de ubicaciones cerca de tu negocio, con su formato y fechas.',
+            'Fotos del soporte colocado.',
+          ],
+          condiciones: 'Precio por emplazamiento y mes.',
+        },
+        {
+          nombre: 'Creatividad, impresión y colocación', precio: '260 €', periodo: 'pago único',
+          paraQuien: 'Para poner tu anuncio en el emplazamiento, listo para la calle.',
+          objetivo: 'un anuncio adaptado al formato, impreso e instalado sin que tengas que coordinar nada.',
+          incluye: [
+            'Diseño de la creatividad adaptada al formato.',
+            'Impresión del anuncio.',
+            'Colocación en el soporte.',
+          ],
+          condiciones: 'Se paga una vez por cada creatividad que se instala.',
+        },
+      ],
+      nota: 'Ejemplo: un emplazamiento durante un mes, con su creatividad, son 490 €. Los anuncios en Google y redes de la misma zona se presupuestan aparte, y su inversión la pagas directamente a cada plataforma.',
+    },
+    {
       tipo: 'proceso',
       titulo: 'Cómo trabajamos: <em>de la calle al móvil</em>',
       pasos: [
@@ -125,7 +155,7 @@ export const pagina: PaginaServicio = {
       { p: '¿Cómo sé qué me ha traído cada valla o pantalla?', r: 'Cada soporte tiene su propio QR y su página, así que medimos escaneos, contactos y ventas por ubicación. Lo completamos con las llamadas y las rutas de tu ficha de Google y las búsquedas de tu marca en la zona, comparadas con el periodo anterior.' },
       { p: '¿Qué ventajas tienen las pantallas digitales frente a las vallas?', r: 'Las pantallas permiten cambiar el anuncio según la hora o el día (desayunos por la mañana, ofertas el fin de semana), lanzar la campaña en pocos días y sin impresión, y probar varios mensajes. Las vallas y los mupis dan presencia fija y continua. Muchas campañas combinan las dos.' },
       { p: '¿Tenéis soportes cerca de mi negocio?', r: 'Trabajamos con una red de más de 2.000 puntos de publicidad repartidos por el territorio español. Dinos la dirección de tu negocio y te decimos qué hay disponible en tu zona y en las fechas que necesitas.' },
-      { p: '¿Cuánto cuesta una campaña de proximidad?', r: 'Depende del número de soportes, del formato, de la zona y de la duración, además de la inversión en anuncios. Por eso trabajamos con propuestas a medida: te enviamos opciones con su coste para que elijas.' },
+      { p: '¿Cuánto cuesta una campaña de proximidad?', r: 'Cada emplazamiento cuesta 230 € al mes, y la creatividad, la impresión y la colocación, 260 € en un único pago. Por ejemplo, un emplazamiento durante un mes son 490 €. Los anuncios en Google y redes de la misma zona se presupuestan aparte, según la inversión que quieras hacer.' },
       { p: '¿Cuánto dura una campaña?', r: 'La publicidad exterior suele contratarse por catorcenas (periodos de dos semanas) o por meses. Los anuncios en el móvil y el seguimiento de los contactos continúan unas semanas más para aprovechar a quien ya te ha visto.' },
       { p: '¿Os encargáis del diseño y la instalación?', r: 'Sí. Adaptamos la creatividad a cada formato, creamos la página de la oferta, gestionamos la impresión y coordinamos la instalación. Recibes fotos de cada soporte colocado.' },
     ],
