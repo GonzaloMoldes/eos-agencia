@@ -58,7 +58,7 @@ export const LANDINGS: Landing[] = [
       h1: 'Agencia SEO y GEO <em>para que te encuentren y te elijan</em>',
       entrada: 'Somos antiguos colegas de los equipos de marketing de grandes marcas. Trabajamos en remoto para empresas de toda España. Lo que cambia entre una agencia y otra no son las promesas: es qué hacen cada mes con tu web y si te lo cuentan.',
       datos: [
-        { t: 'Desde 690 €/mes', d: 'precio publicado y sin permanencia' },
+        { t: 'Desde 690 €/mes', d: 'más IVA, precio publicado y sin permanencia' },
         { t: 'Informe y reunión', d: 'cada mes, con lo hecho y lo que viene' },
         { t: 'Diagnóstico gratis', d: 'por escrito, sin llamada previa' },
       ],
@@ -94,7 +94,7 @@ export const LANDINGS: Landing[] = [
       intro: 'Sin letra pequeña y sin extras que aparecen por el camino.',
       items: [
         { t: 'Una persona de referencia', d: 'Alguien que conoce tu negocio y coordina a los especialistas del equipo. Sin intermediarios ni cuentas que pasan de mano en mano.' },
-        { t: 'Precio publicado', d: '690 € o 990 € al mes según el plan, y desde 1.490 € en proyectos grandes. Está escrito más abajo, no detrás de una llamada.' },
+        { t: 'Precio publicado', d: '690 € o 990 € al mes según el plan, y desde 1.490 € en proyectos grandes, más IVA. Está escrito más abajo, no detrás de una llamada.' },
         { t: 'Sabes en qué se va tu inversión', d: 'Cada mes, un informe detallado y una reunión: lo que se ha hecho, por qué y lo que viene después.' },
         { t: 'SEO y GEO a la vez', d: 'Una sola estrategia para que te encuentren en Google y para que los asistentes de IA entiendan y puedan citar tu marca.' },
         { t: 'Medición montada', d: 'Configuramos GA4 y Search Console y te dejamos un panel con lo que importa: visitas que acaban en contacto o en venta.' },
@@ -121,12 +121,12 @@ export const LANDINGS: Landing[] = [
     faq: {
       titulo: 'Lo que nos preguntáis antes de contratar',
       preguntas: [
-        { p: '¿Cuánto cuesta?', r: 'El Plan SEO Esencial son 690 € al mes y el Crecimiento, 990 €. Para proyectos grandes, el Plan Expert va desde 1.490 €. La auditoría suelta va desde 1.290 € de pago único. Sin permanencia.' },
+        { p: '¿Cuánto cuesta?', r: 'El Plan SEO Esencial son 690 € al mes y el Crecimiento, 990 €. Para proyectos grandes, el Plan Expert va desde 1.490 €. La auditoría suelta va desde 1.290 € de pago único. Precios sin IVA y sin permanencia.' },
         { p: '¿Cuánto tarda en notarse?', r: 'Depende del estado de tu web, de la competencia y de lo rápido que se apliquen los cambios. El Plan Esencial se plantea con objetivos a 3 meses. Desconfía de quien te dé una fecha exacta para una posición.' },
         { p: '¿Me garantizáis salir en ChatGPT o en Google?', r: 'No, y nadie puede hacerlo con honestidad. Lo que sí hacemos es trabajar lo que aumenta tus opciones de aparecer y de ser citado, y medirlo cada mes con indicadores claros.' },
         { p: '¿Qué necesitáis de mí para empezar?', r: 'Acceso a tu web, a Google Search Console y a Analytics. Si no los tienes configurados, te los montamos nosotros.' },
-        { p: '¿Y si mi presupuesto es menor?', r: 'Te lo decimos y no te hacemos perder el tiempo: por eso los precios están escritos y el formulario pregunta por la inversión. Si tienes un negocio local, el SEO Local Start (240 € de pago único) puede ser un buen punto de partida.' },
-        { p: '¿Puedo contratar solo la auditoría?', r: 'Sí. La Auditoría SEO Completa va desde 1.290 € de pago único, con su documento de hallazgos priorizado y una hoja de ruta a 6-12 meses. No obliga a contratar nada después.' },
+        { p: '¿Y si mi presupuesto es menor?', r: 'Te lo decimos y no te hacemos perder el tiempo: por eso los precios están escritos y el formulario pregunta por la inversión. Si tienes un negocio local, el SEO Local Start (240 € + IVA, pago único) puede ser un buen punto de partida.' },
+        { p: '¿Puedo contratar solo la auditoría?', r: 'Sí. La Auditoría SEO Completa va desde 1.290 € + IVA de pago único, con su documento de hallazgos priorizado y una hoja de ruta a 6-12 meses. No obliga a contratar nada después.' },
         { p: '¿Trabajáis con empresas de toda España?', r: 'Sí. Trabajamos en remoto para empresas de cualquier zona, con reuniones por videollamada.' },
       ],
     },
@@ -145,7 +145,7 @@ export const LANDINGS: Landing[] = [
       h1: 'Agencia de marketing automation <em>para que ningún contacto se enfríe</em>',
       entrada: 'Venimos de los equipos de marketing de grandes marcas y llevamos ese método a tu negocio: menos envíos a mano, seguimientos a tiempo y datos que te dicen qué funciona.',
       datos: [
-        { t: 'Desde 249 €/mes', d: 'precio publicado, alcance por escrito' },
+        { t: 'Desde 249 €/mes', d: 'más IVA, precio publicado y alcance por escrito' },
         { t: 'Desde 490 €', d: 'para implementar tu primer flujo' },
         { t: 'Licencias aparte', d: 'nuestros honorarios, sin costes escondidos' },
       ],

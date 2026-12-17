@@ -78,7 +78,7 @@ export function servicioSchema(opts: { nombre: string; descripcion: string; url:
     provider: { '@id': `${BASE_URL}/#organization` },
     areaServed: { '@type': 'Country', name: 'España' },
     ...(opts.precioDesde
-      ? { offers: { '@type': 'Offer', priceCurrency: 'EUR', price: opts.precioDesde, priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'EUR', minPrice: opts.precioDesde } } }
+      ? { offers: { '@type': 'Offer', priceCurrency: 'EUR', price: opts.precioDesde, priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'EUR', minPrice: opts.precioDesde, valueAddedTaxIncluded: false } } }
       : {}),
   };
 }

@@ -105,7 +105,7 @@ export const pagina: PaginaServicio = {
       { p: '¿El SEO local sirve para mi empresa?', r: 'Puede ser útil si tus clientes buscan tus servicios en una zona concreta, si tienes un establecimiento que recibe público o si trabajas en un área geográfica definida. La estrategia depende de tu tipo de negocio y de cómo prestas tus servicios.' },
       { p: '¿Qué diferencia hay entre SEO local y SEO tradicional?', r: 'El SEO local prioriza la relación entre el negocio, sus servicios y una ubicación o zona de actividad. El SEO también trabaja búsquedas nacionales o temáticas sin intención geográfica explícita. Ambos enfoques se pueden combinar.' },
       { p: '¿Necesito tener un local físico?', r: 'No siempre. Algunos negocios reciben clientes en una dirección física; otros dan servicio en casa del cliente o en un área determinada. La información de tu ficha debe representar cómo funciona tu negocio y ajustarse a las normas de Google.' },
-      { p: '¿Cuánto cuesta el SEO local?', r: 'El plan SEO Local Start cuesta 240 € de pago único y el seguimiento continuo SEO Local Active, 190 € al mes sin permanencia.' },
+      { p: '¿Cuánto cuesta el SEO local?', r: 'El plan SEO Local Start cuesta 240 € de pago único y el seguimiento continuo SEO Local Active, 190 € al mes sin permanencia, más IVA en ambos casos.' },
     ],
   },
 };

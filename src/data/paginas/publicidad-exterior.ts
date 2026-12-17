@@ -14,6 +14,7 @@ import type { PaginaServicio } from '../tipos';
 export const pagina: PaginaServicio = {
   slug: 'publicidad-exterior',
   title: 'Campañas de proximidad y publicidad exterior | EOS Studio',
+  precioDesde: 230,
   description: 'Vallas y pantallas cerca de tu negocio, conectadas con el móvil: QR con tu oferta, anuncios a quien te ha visto y resultados medidos por soporte.',
   escena: 'publicidad-exterior',
   hero: {
@@ -75,7 +76,7 @@ export const pagina: PaginaServicio = {
       intro: 'Pagas cada valla, mupi o pantalla por meses, y la creatividad una sola vez. Sin sorpresas.',
       planes: [
         {
-          nombre: 'Emplazamiento', precio: '230 €', periodo: '/mes + IVA',
+          nombre: 'Emplazamiento', precio: '230 €', periodo: '/mes',
           paraQuien: 'Por cada valla, mupi o pantalla de nuestra red que elijas.',
           objetivo: 'que tu marca esté a la vista cerca de tu negocio durante toda la campaña.',
           incluye: [
@@ -86,7 +87,7 @@ export const pagina: PaginaServicio = {
           condiciones: 'Precio por emplazamiento y mes.',
         },
         {
-          nombre: 'Creatividad, impresión y colocación', precio: '260 €', periodo: '+ IVA · pago único',
+          nombre: 'Creatividad, impresión y colocación', precio: '260 €', periodo: 'pago único',
           paraQuien: 'Para poner tu anuncio en el emplazamiento, listo para la calle.',
           objetivo: 'un anuncio adaptado al formato, impreso e instalado sin que tengas que coordinar nada.',
           incluye: [

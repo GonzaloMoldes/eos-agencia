@@ -111,7 +111,7 @@ export const pagina: PaginaServicio = {
       { p: '¿Grabáis o editáis los vídeos?', r: 'No. Nos centramos en la estrategia y la optimización. Te guiamos sobre qué vídeos hacer y cómo plantearlos.' },
       { p: '¿Mejora también mi posicionamiento en Google?', r: 'Sí. Muchos vídeos de YouTube aparecen en Google y, bien optimizados, pueden captar tráfico adicional.' },
       { p: '¿Necesito un número mínimo de suscriptores?', r: 'No. Trabajamos tanto con canales nuevos como con canales consolidados.' },
-      { p: '¿Puedo contratar solo la auditoría?', r: 'Sí. Puedes empezar con la auditoría (590 €, pago único) y decidir después si quieres continuar con el servicio mensual.' },
+      { p: '¿Puedo contratar solo la auditoría?', r: 'Sí. Puedes empezar con la auditoría (590 € + IVA, pago único) y decidir después si quieres continuar con el servicio mensual.' },
     ],
   },
 };

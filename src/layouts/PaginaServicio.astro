@@ -1,4 +1,5 @@
 ---
+import { periodoIva, precioIva } from '../lib/precio';
 // Plantilla de las páginas de servicio. Pinta los bloques de src/data/paginas/<slug>.ts
 // en su orden, numerando cada sección con una letra griega (Α, Β, Γ...).
 import BaseLayout from './BaseLayout.astro';
@@ -118,7 +119,7 @@ import MapaPuntos from '../components/MapaPuntos.astro';
               <article class:list={['plan aparece', { 'plan--destacado': pl.destacado }]}>
                 {pl.destacado && <span class="plan-cinta">{pl.cinta || 'Recomendado'}</span>}
                 <h3>{pl.nombre}</h3>
-                <p class="plan-precio"><span>{pl.precio}</span> <small>{pl.periodo}</small></p>
+                <p class="plan-precio"><span>{pl.precio}</span> <small>{periodoIva(pl.periodo)}</small></p>
                 {pl.oferta && <p class="plan-oferta">{pl.oferta}</p>}
                 {pl.paraQuien && <p class="plan-para">{pl.paraQuien}</p>}
                 {pl.objetivo && <p class="plan-obj"><strong>Objetivo:</strong> {pl.objetivo}</p>}
@@ -140,7 +141,7 @@ import MapaPuntos from '../components/MapaPuntos.astro';
               <details class="extra aparece">
                 <summary>
                   <span class="extra-nombre">{x.nombre}</span>
-                  <span class="extra-precio">{x.precio}</span>
+                  <span class="extra-precio">{precioIva(x.precio)}</span>
                   <span class="extra-para">{x.paraQuien}</span>
                   <span class="extra-mas" aria-hidden="true">+</span>
                 </summary>

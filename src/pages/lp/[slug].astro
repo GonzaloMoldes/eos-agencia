@@ -1,4 +1,5 @@
 ---
+import { periodoIva, precioIva } from '../../lib/precio';
 // Landing pages de captación: /lp/<slug>/. Datos en src/data/landings.ts.
 // noindex: son para campañas; las páginas que posicionan son las de servicio.
 //
@@ -123,7 +124,7 @@ const enlaces = [
             <article class:list={['lp-plan aparece', { 'lp-plan--destacado': pl.destacado }]}>
               {pl.destacado && <span class="lp-cinta">{pl.cinta || 'Recomendado'}</span>}
               <h3>{pl.nombre}</h3>
-              <p class="lp-precio"><span>{pl.precio}</span> <small>{pl.periodo}</small></p>
+              <p class="lp-precio"><span>{pl.precio}</span> <small>{periodoIva(pl.periodo)}</small></p>
               {pl.paraQuien && <p class="lp-para">{pl.paraQuien}</p>}
               {pl.base && <p class="lp-base">{pl.base}</p>}
               <ul class="lp-lista">{pl.incluye.slice(0, 5).map((x) => <li>{x}</li>)}</ul>
@@ -135,7 +136,7 @@ const enlaces = [
           <div class="lp-extras">
             {extras.map((x) => (
               <div class="lp-extra aparece">
-                <p class="lp-extra-cab"><strong>{x.nombre}</strong><span>{x.precio}</span></p>
+                <p class="lp-extra-cab"><strong>{x.nombre}</strong><span>{precioIva(x.precio)}</span></p>
                 <p>{x.paraQuien}</p>
                 <a href="#formulario" data-plan={x.nombre}>Me interesa →</a>
               </div>
