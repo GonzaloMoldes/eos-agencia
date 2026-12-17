@@ -7,8 +7,8 @@ import type { PaginaServicio } from '../tipos';
 
 export const pagina: PaginaServicio = {
   slug: 'marketing-automation',
-  title: 'Marketing Automation y Automatización de Marketing | EOS Studio',
-  description: 'Automatiza tus campañas de email marketing, SMS, notificaciones push y conversaciones por WhatsApp y chat. Conecta tus canales, mejora el seguimiento comercial y convierte más oportunidades en clientes.',
+  title: 'Marketing automation: email, SMS y WhatsApp | EOS Studio',
+  description: 'Automatizamos email, SMS, push y WhatsApp en flujos conectados con tu CRM para seguir cada contacto y convertir más oportunidades en clientes.',
   escena: 'marketing-automation',
   precioDesde: 249,
   hero: {

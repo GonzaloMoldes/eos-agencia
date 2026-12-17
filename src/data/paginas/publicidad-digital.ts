@@ -7,7 +7,7 @@ import type { PaginaServicio } from '../tipos';
 export const pagina: PaginaServicio = {
   slug: 'publicidad-digital',
   title: 'Publicidad digital: Google, Meta y LinkedIn Ads | EOS Studio',
-  description: 'Gestión de campañas en Google Ads, Meta Ads y LinkedIn Ads medidas desde el primer euro. Cuentas a tu nombre, inversión separada de honorarios y sin permanencia.',
+  description: 'Campañas en Google Ads, Meta Ads y LinkedIn Ads medidas desde el primer euro. Cuentas a tu nombre, inversión aparte de honorarios y sin permanencia.',
   escena: 'publicidad-digital',
   precioDesde: 390,
   hero: {

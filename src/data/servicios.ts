@@ -18,9 +18,9 @@ export interface Servicio {
 
 export const CATEGORIAS: Record<Categoria, { nombre: string; letra: string; descripcion: string }> = {
   posicionamiento: {
-    nombre: 'Posicionamiento',
+    nombre: 'Visibilidad',
     letra: 'Α',
-    descripcion: 'Que te encuentren en Google, en Maps, en YouTube y en las respuestas de la IA.',
+    descripcion: 'Que te encuentren y te vean: en Google, Maps, YouTube, la IA, los anuncios y la calle.',
   },
   autoridad: {
     nombre: 'Autoridad y contenido',

@@ -5,12 +5,12 @@ import type { PaginaServicio } from '../tipos';
 
 export const pagina: PaginaServicio = {
   slug: 'seo-geo',
-  title: 'Agencia GEO y SEO | Visibilidad que genera oportunidades',
+  title: 'Agencia SEO y GEO para Google y la IA | EOS Studio',
   description: 'Mejora la visibilidad de tu empresa en Google y en las respuestas de IA con una estrategia GEO y SEO basada en tu mercado, tus objetivos y métricas claras.',
   escena: 'seo-geo',
   precioDesde: 690,
   hero: {
-    h1: 'Agencia GEO y SEO para que <em>te encuentren y te elijan</em>',
+    h1: 'Agencia SEO y GEO para que <em>te encuentren y te elijan</em>',
     intro: [
       'Ayudamos a empresas a mejorar su visibilidad en buscadores y en experiencias de búsqueda impulsadas por IA. Combinamos estrategia SEO, contenidos útiles, optimización técnica y medición para atraer visitas con potencial de convertirse en clientes.',
     ],

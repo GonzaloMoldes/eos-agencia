@@ -3,7 +3,7 @@ import type { PaginaServicio } from '../tipos';
 
 export const pagina: PaginaServicio = {
   slug: 'seo-youtube',
-  title: 'SEO para YouTube | Haz que tus vídeos lleguen a más personas',
+  title: 'SEO para YouTube: más visitas y clientes | EOS Studio',
   description: 'Optimiza tu canal y tus vídeos con una estrategia de SEO para YouTube adaptada a tu audiencia. Más visibilidad, más clientes para tu marca.',
   escena: 'seo-youtube',
   precioDesde: 490,

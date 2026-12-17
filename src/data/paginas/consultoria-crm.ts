@@ -7,8 +7,8 @@ import type { PaginaServicio } from '../tipos';
 
 export const pagina: PaginaServicio = {
   slug: 'consultoria-crm',
-  title: 'Consultoría CRM y Gestión de Ventas para Empresas | EOS Studio',
-  description: 'Organiza tu proceso comercial, optimiza tu CRM y mejora el seguimiento de oportunidades de venta. Consultoría, automatización y reporting adaptados a tu empresa.',
+  title: 'Consultoría CRM y gestión de ventas | EOS Studio',
+  description: 'Organiza tu proceso comercial, optimiza tu CRM y mejora el seguimiento de oportunidades con consultoría, automatización y reporting a medida.',
   escena: 'consultoria-crm',
   precioDesde: 290,
   hero: {

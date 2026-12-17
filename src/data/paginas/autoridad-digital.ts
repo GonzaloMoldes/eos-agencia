@@ -1,6 +1,6 @@
 // Copy: «PR Digital Copy» (documento de estructura).
-// El documento no trae title ni meta description: los de abajo son una
-// propuesta (pendiente de validar). Se usa la opción 1 del subtítulo del H1.
+// El documento no trae title ni meta description: los de abajo son nuestros
+// (revisados el 17/12/2026). Se usa la opción 1 del subtítulo del H1.
 // El bloque de casos de éxito queda fuera hasta tener casos reales con cifras.
 // Los cuatro beneficios del primer H2 («Más visibilidad, más marca, más ventas»)
 // repetían los de «¿Qué conseguimos?»: se dejan solo en ese bloque.
@@ -8,8 +8,8 @@ import type { PaginaServicio } from '../tipos';
 
 export const pagina: PaginaServicio = {
   slug: 'autoridad-digital',
-  title: 'Autoridad Digital y Digital PR en la era de la IA | EOS Studio',
-  description: 'Digital PR, link building, contenido experto y marca para que Google y la IA reconozcan, validen y recomienden tu negocio. Más visibilidad, más confianza, más ventas.',
+  title: 'Autoridad digital y Digital PR para Google y la IA | EOS Studio',
+  description: 'Digital PR, link building y contenido experto para que Google y la IA reconozcan, validen y recomienden tu marca. Más visibilidad y confianza.',
   escena: 'autoridad-digital',
   hero: {
     h1: 'Autoridad digital en la <em>era de la IA</em>',

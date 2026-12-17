@@ -9,7 +9,7 @@ const extras = seoGeo.bloques.find((b) => b.tipo === 'extras') as Extract<Bloque
 
 export const pagina: PaginaServicio = {
   slug: 'seo-ecommerce',
-  title: 'SEO y GEO para Ecommerce | Más ventas en tu tienda online',
+  title: 'SEO y GEO para ecommerce y tiendas online | EOS Studio',
   description: 'Servicio de SEO y GEO para tiendas online: posiciona tus productos en Google y en respuestas IA de ChatGPT y Gemini. Pide tu diagnóstico gratuito.',
   escena: 'seo-ecommerce',
   precioDesde: 690,

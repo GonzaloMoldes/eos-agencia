@@ -6,7 +6,7 @@ import type { PaginaServicio } from '../tipos';
 
 export const pagina: PaginaServicio = {
   slug: 'herramientas-a-medida',
-  title: 'Herramientas a medida y automatización de procesos | EOS Studio',
+  title: 'Herramientas a medida y automatización | EOS Studio',
   description: 'Pequeños desarrollos a medida para tu empresa: integraciones, automatizaciones, informes y herramientas internas con IA. Alcance cerrado y entrega en semanas.',
   escena: 'herramientas-a-medida',
   precioDesde: 390,

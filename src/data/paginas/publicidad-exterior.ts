@@ -13,8 +13,8 @@ import type { PaginaServicio } from '../tipos';
 
 export const pagina: PaginaServicio = {
   slug: 'publicidad-exterior',
-  title: 'Campañas de proximidad: publicidad exterior y local | EOS Studio',
-  description: 'Campañas de proximidad: vallas y pantallas cerca de tu negocio conectadas con el móvil. QR con tu oferta, anuncios a quien te ha visto y resultados por soporte. Más de 2.000 puntos en España.',
+  title: 'Campañas de proximidad y publicidad exterior | EOS Studio',
+  description: 'Vallas y pantallas cerca de tu negocio, conectadas con el móvil: QR con tu oferta, anuncios a quien te ha visto y resultados medidos por soporte.',
   escena: 'publicidad-exterior',
   hero: {
     h1: 'Que te vean en la calle y <em>te vuelvan a ver en el móvil</em>',

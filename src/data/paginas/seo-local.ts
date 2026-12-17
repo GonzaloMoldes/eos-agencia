@@ -5,7 +5,7 @@ import type { PaginaServicio } from '../tipos';
 
 export const pagina: PaginaServicio = {
   slug: 'seo-local',
-  title: 'SEO Local | Más visibilidad para tu negocio en tu zona',
+  title: 'SEO local: más clientes en Google Maps | EOS Studio',
   description: 'Mejora la presencia de tu negocio en Google y Google Maps. SEO local con servicios claros, acciones a medida y sin permanencia.',
   escena: 'seo-local',
   precioDesde: 190,

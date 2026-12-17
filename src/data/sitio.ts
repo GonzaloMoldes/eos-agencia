@@ -7,7 +7,7 @@ export const SITIO = {
   // Sin ciudades en la web: trabajamos en remoto para toda España.
   ambito: 'toda España',
   descripcion:
-    'Agencia de SEO, GEO y marketing para empresas de toda España. Posicionamiento en Google y en la IA, autoridad digital, marketing automation y CRM para que tu marca amanezca en cada búsqueda.',
+    'Agencia de marketing digital para empresas de toda España: SEO y GEO para Google y la IA, publicidad digital y exterior, autoridad de marca, automatización, CRM y herramientas a medida.',
 
   // WhatsApp: número en formato internacional, sin «+» ni espacios.
   whatsapp: '34671887372',
