@@ -4,7 +4,8 @@
 // bloquea en robots.txt: ahí se vería la dirección y Google no podría leer el noindex.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AuroraFondo from '../components/AuroraFondo.astro';
-import TestFicha from '../components/TestFicha.astro';
+import TestHerramienta from '../components/TestHerramienta.astro';
+import { BLOQUES_FICHA } from '../lib/ficha/analizar';
 import Faq from '../components/Faq.astro';
 import { BASE_URL } from '../lib/seo';
 
@@ -43,7 +44,24 @@ const schema = {
     </div>
   </section>
   <section class="seccion seccion--sin-arriba">
-    <div class="contenedor"><TestFicha /></div>
+    <div class="contenedor">
+      <TestHerramienta
+        api="/api/ficha/" evento="test_ficha" nombre="test de ficha de producto" bloques={BLOQUES_FICHA}
+        titulo="Revisa tu ficha" etiqueta="Dirección de un producto de tu tienda" placeholder="tutienda.es/producto/…" boton="Revisar mi ficha"
+        ayuda="Copia la dirección del producto que más visitas tiene y menos vende. Gratis y sin dejar tus datos."
+        cargando="Abriendo tu ficha y revisándola punto por punto…"
+        errorWeb="Pega la dirección completa de un producto, por ejemplo tutienda.es/producto/cafetera."
+        leadVarios="Te mandamos los {n} puntos por mejorar explicados paso a paso y por orden, con ejemplos y el código de datos estructurados listo para completar."
+      >
+        <p>Leemos la ficha desde fuera, sin ejecutar JavaScript. No entramos en el carrito ni en el pago, no juzgamos tus fotos ni tu precio frente a la competencia, y no sabemos si llega la gente adecuada. Haz tú estas tres pruebas, en el móvil y con los datos (sin wifi):</p>
+        <ol class="tv-preguntas tv-pruebas">
+          <li><span><strong>Cómpralo tú.</strong> Añade el producto al carrito y llega hasta el último paso sin pagar. ¿El total es el que esperabas? ¿Cuántas pantallas y campos hay?</span></li>
+          <li><span><strong>Pregunta como un cliente.</strong> Lee la ficha y apunta la primera duda que te venga. Si la ficha no la responde, a tu cliente le pasa lo mismo.</span></li>
+          <li><span><strong>Compárate.</strong> Busca el producto en Google y abre la ficha del primer competidor. ¿Qué tiene la suya que no tenga la tuya?</span></li>
+        </ol>
+        <p><a class="btn btn--linea" href="/diagnostico/">Que lo miréis vosotros, gratis</a></p>
+      </TestHerramienta>
+    </div>
   </section>
   <section class="seccion seccion--piedra">
     <div class="contenedor">

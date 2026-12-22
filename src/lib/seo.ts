@@ -32,6 +32,8 @@ const NOMBRES: Record<string, string> = {
   diagnostico: 'Diagnóstico gratuito',
   'test-visibilidad-ia': 'Test de visibilidad en la IA',
   'test-ficha-producto': 'Test de ficha de producto',
+  'test-medicion-anuncios': 'Test de medición de anuncios',
+  'test-correo': 'Test de correo',
   blog: 'Blog y guías',
   legal: 'Legal',
   'aviso-legal': 'Aviso legal',

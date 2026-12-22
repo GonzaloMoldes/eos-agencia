@@ -3,7 +3,7 @@
 // variante 'cabecera': aviso destacado en el hero que lleva al bloque final.
 // variante 'final': bloque grande al terminar el artículo, con campo para la web
 // (el test la recibe en ?web= y arranca solo).
-interface Props { variante?: 'cabecera' | 'final'; herramienta?: 'visibilidad-ia' | 'ficha-producto' }
+interface Props { variante?: 'cabecera' | 'final'; herramienta?: 'visibilidad-ia' | 'ficha-producto' | 'medicion-anuncios' | 'correo' }
 const { variante = 'final', herramienta = 'visibilidad-ia' } = Astro.props;
 const TEXTOS = {
   'visibilidad-ia': {
@@ -22,6 +22,22 @@ const TEXTOS = {
     lista: ['Precio, envío y botón de compra a la vista', 'Fotos, descripción y características', 'Devoluciones, opiniones y ayuda', 'Si Google entiende el producto'],
     placeholder: 'tutienda.es/producto/…', etiqueta: 'Dirección de un producto',
   },
+  'medicion-anuncios': {
+    nombre: 'Test de medición de anuncios', ruta: '/test-medicion-anuncios/', evento: 'cta_test_medicion',
+    aviso: 'Al final del artículo tienes un test gratuito para comprobar en segundos si tu web mide lo que te traen tus anuncios.',
+    sello: 'Test gratuito de medición de anuncios', titulo: '¿Sabes qué te devuelve', em: 'cada euro en anuncios',
+    lead: 'Escribe la página a la que llevan tus anuncios. En unos segundos verás si mide contactos y ventas, y si pide permiso como exige Google.',
+    lista: ['Google Analytics 4 y tus píxeles de anuncios', 'Conversiones configuradas', 'Banner de cookies y modo de consentimiento v2', 'Formularios, WhatsApp y teléfono medibles'],
+    placeholder: 'tuempresa.es', etiqueta: 'Tu web',
+  },
+  correo: {
+    nombre: 'Test de correo', ruta: '/test-correo/', evento: 'cta_test_correo',
+    aviso: 'Al final del artículo tienes un test gratuito para comprobar en segundos si tus correos tienen lo que piden Gmail y Outlook.',
+    sello: 'Test gratuito de correo', titulo: '¿Tus correos llegan', em: 'o van a spam',
+    lead: 'Escribe tu correo o tu dominio. En unos segundos verás si tienes lo que exigen Gmail, Outlook y Yahoo para dejar pasar tus correos.',
+    lista: ['Servidor de correo (MX)', 'Servidores autorizados (SPF)', 'Firma de los correos (DKIM)', 'Protección contra suplantaciones (DMARC)'],
+    placeholder: 'tu@tuempresa.es', etiqueta: 'Tu correo o tu dominio', teclado: 'email',
+  },
 }[herramienta];
 const miramos = TEXTOS.lista;
 ---
@@ -39,7 +55,7 @@ const miramos = TEXTOS.lista;
     <ul class="ctat-lista">{miramos.map((m) => <li>{m}</li>)}</ul>
     <form class="ctat-form" action={`${TEXTOS.ruta}#test`} method="get" data-cta="test_final">
       <label class="sr" for="ctat-web-f">{TEXTOS.etiqueta}</label>
-      <input id="ctat-web-f" name="web" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder={TEXTOS.placeholder}>
+      <input id="ctat-web-f" name="web" type="text" inputmode={'teclado' in TEXTOS ? TEXTOS.teclado : 'url'} autocomplete={'teclado' in TEXTOS ? 'email' : 'url'} autocapitalize="none" spellcheck="false" placeholder={TEXTOS.placeholder}>
       <button class="btn btn--aurora" type="submit">Hacer el test gratis <span class="flecha">→</span></button>
     </form>
     <p class="ctat-nota">Gratis · sin dejar tus datos · resultado al instante</p>

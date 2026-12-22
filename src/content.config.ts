@@ -19,7 +19,7 @@ const blog = defineCollection({
     servicio: z.string().optional(),   // slug de servicio relacionado (enlaza al final)
     borrador: z.boolean().default(false),
     recurso: z.string().optional(),    // id de src/data/recursos.ts: muestra el recuadro de descarga
-    herramienta: z.enum(['visibilidad-ia', 'ficha-producto']).optional(),  // CTA hacia el test (página oculta): /test-visibilidad-ia/ o /test-ficha-producto/
+    herramienta: z.enum(['visibilidad-ia', 'ficha-producto', 'medicion-anuncios', 'correo']).optional(),  // CTA hacia el test (página oculta): /test-<herramienta>/ (ver CtaTest.astro)
     // Preguntas frecuentes al final del artículo (con su schema FAQPage)
     faq: z.array(z.object({ p: z.string(), r: z.string() })).default([]),
   }),

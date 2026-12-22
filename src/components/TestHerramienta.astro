@@ -1,23 +1,42 @@
 ---
-// Test de ficha de producto. Se usa en su página oculta (/test-ficha-producto/),
-// a la que llevan los artículos (CtaTest.astro). El análisis lo hace /api/ficha/;
-// aquí se pinta con textContent, porque los textos incluyen fragmentos de webs ajenas.
-// Los estilos son los del test de visibilidad (clases .tv-*).
-import { BLOQUES_FICHA as BLOQUES } from '../lib/ficha/analizar';
+// Componente común de los tests gratuitos (ficha, medición, correo). Cada página
+// oculta le pasa sus textos y su API; lo que el test no puede ver va en el slot.
+// Se pinta con textContent, porque los textos incluyen fragmentos de webs ajenas.
+// Estilos: clases .tv-* (src/styles/test-herramienta.css).
 import { SITIO, whatsappUrl } from '../data/sitio';
 import '../styles/test-herramienta.css';
+
+interface Props {
+  api: string;                     // '/api/ficha/'
+  evento: string;                  // evento de analítica: 'test_ficha'
+  nombre: string;                  // 'test de ficha de producto' (mensaje de WhatsApp)
+  titulo: string; etiqueta: string; placeholder: string; boton: string;
+  ayuda: string;                   // texto bajo el campo
+  cargando: string;                // mientras analiza
+  errorWeb: string;                // si lo escrito no vale
+  causas?: string;                 // título de las 3 primeras causas
+  leadUno?: string; leadVarios?: string;   // {n} = número de puntos
+  bloques: Record<string, string>;
+  teclado?: 'url' | 'email';      // teclado del móvil
+}
+const p = Astro.props;
+const cfg = {
+  api: p.api, evento: p.evento, ayuda: p.ayuda, cargando: p.cargando, errorWeb: p.errorWeb, bloques: p.bloques,
+  leadUno: p.leadUno ?? 'Te mandamos el punto que falla explicado paso a paso.',
+  leadVarios: p.leadVarios ?? 'Te mandamos los {n} puntos por mejorar explicados paso a paso y por orden.',
+};
 ---
-<section class="tv tv--ficha" id="test" aria-labelledby="tf-t">
+<section class="tv tv--herramienta" id="test" aria-labelledby="th-t">
   <form class="tv-entrada" novalidate>
-    <h2 id="tf-t">Revisa tu ficha</h2>
+    <h2 id="th-t">{p.titulo}</h2>
     <div class="tv-campo">
-      <label for="tf-web">Dirección de un producto de tu tienda</label>
+      <label for="th-web">{p.etiqueta}</label>
       <div class="tv-fila">
-        <input id="tf-web" name="web" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="tutienda.es/producto/…" required>
-        <button class="btn btn--aurora" type="submit">Revisar mi ficha <span class="flecha">→</span></button>
+        <input id="th-web" name="web" type="text" inputmode={p.teclado ?? 'url'} autocomplete={p.teclado === 'email' ? 'email' : 'url'} autocapitalize="none" spellcheck="false" placeholder={p.placeholder} required>
+        <button class="btn btn--aurora" type="submit">{p.boton} <span class="flecha">→</span></button>
       </div>
     </div>
-    <p class="tv-estado" role="status" aria-live="polite">Copia la dirección del producto que más visitas tiene y menos vende. Gratis y sin dejar tus datos.</p>
+    <p class="tv-estado" role="status" aria-live="polite">{p.ayuda}</p>
   </form>
 
   <div class="tv-resultado" hidden tabindex="-1">
@@ -30,10 +49,10 @@ import '../styles/test-herramienta.css';
       <figure class="tv-alba">
         <svg viewBox="0 0 220 128" aria-hidden="true">
           <defs>
-            <linearGradient id="tf-sol" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E98C83"/><stop offset=".5" stop-color="#F07A45"/><stop offset="1" stop-color="#E8A33D"/></linearGradient>
-            <clipPath id="tf-cielo"><rect x="0" y="0" width="220" height="112"/></clipPath>
+            <linearGradient id="th-sol" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E98C83"/><stop offset=".5" stop-color="#F07A45"/><stop offset="1" stop-color="#E8A33D"/></linearGradient>
+            <clipPath id="th-cielo"><rect x="0" y="0" width="220" height="112"/></clipPath>
           </defs>
-          <g clip-path="url(#tf-cielo)"><circle class="tv-sol" cx="110" cy="152" r="38" fill="url(#tf-sol)"/></g>
+          <g clip-path="url(#th-cielo)"><circle class="tv-sol" cx="110" cy="152" r="38" fill="url(#th-sol)"/></g>
           <path d="M6 112H214" stroke="#C8643B" stroke-width="1.5"/>
         </svg>
         <figcaption></figcaption>
@@ -41,7 +60,7 @@ import '../styles/test-herramienta.css';
     </div>
 
     <div class="tv-causas">
-      <h3>Lo primero que cambiaríamos</h3>
+      <h3>{p.causas ?? 'Lo primero que cambiaríamos'}</h3>
       <ol></ol>
     </div>
 
@@ -65,38 +84,33 @@ import '../styles/test-herramienta.css';
           <span>Quiero recibir de vez en cuando consejos de marketing de EOS Studio (opcional; puedo darme de baja cuando quiera).</span></label>
         <button class="btn btn--aurora" type="submit">Enviarme el informe <span class="flecha">→</span></button>
         <p class="tv-lead-estado" role="status" aria-live="polite"></p>
-        <p class="tv-lead-error" hidden>No hemos podido enviar el informe. Escríbenos y te lo mandamos: <a href={whatsappUrl('Hola, EOS Studio. He hecho el test de ficha de producto y me gustaría recibir el informe.')} target="_blank" rel="noopener">WhatsApp</a> o <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>.</p>
+        <p class="tv-lead-error" hidden>No hemos podido enviar el informe. Escríbenos y te lo mandamos: <a href={whatsappUrl(`Hola, EOS Studio. He hecho el ${p.nombre} y me gustaría recibir el informe.`)} target="_blank" rel="noopener">WhatsApp</a> o <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>.</p>
       </form>
       <div class="tv-ok" hidden tabindex="-1"><h3>Aquí tienes las soluciones</h3><p></p></div>
     </div>
 
     <div class="tv-limites">
       <h3>Lo que este test no puede ver</h3>
-      <p>Leemos la ficha desde fuera, sin ejecutar JavaScript. No entramos en el carrito ni en el pago, no juzgamos tus fotos ni tu precio frente a la competencia, y no sabemos si llega la gente adecuada. Haz tú estas tres pruebas, en el móvil y con los datos (sin wifi):</p>
-      <ol class="tv-preguntas tf-pruebas">
-        <li><span><strong>Cómpralo tú.</strong> Añade el producto al carrito y llega hasta el último paso sin pagar. ¿El total es el que esperabas? ¿Cuántas pantallas y campos hay?</span></li>
-        <li><span><strong>Pregunta como un cliente.</strong> Lee la ficha y apunta la primera duda que te venga. Si la ficha no la responde, a tu cliente le pasa lo mismo.</span></li>
-        <li><span><strong>Compárate.</strong> Busca el producto en Google y abre la ficha del primer competidor. ¿Qué tiene la suya que no tenga la tuya?</span></li>
-      </ol>
-      <p><a class="btn btn--linea" href="/diagnostico/">Que lo miréis vosotros, gratis</a></p>
+      <slot />
     </div>
-    <p><button class="tv-otra" type="button">Comprobar otra web</button></p>
+    <p><button class="tv-otra" type="button">Hacer otra comprobación</button></p>
   </div>
 </section>
 
-<script type="application/json" id="tf-bloques-nombres" set:html={JSON.stringify(BLOQUES)} />
+<script type="application/json" id="th-config" set:html={JSON.stringify(cfg).replace(/</g, '\\u003c')} />
 
 
 <script>
   type Comp = { id: string; bloque: string; titulo: string; estado: 'ok' | 'aviso' | 'fallo' | 'nc'; detalle: string; causa?: string };
-  type Res = { dominio: string; producto: string; nivel: string; titular: string; resumen: string; causas: string[]; bien: number; total: number; comprobaciones: Comp[] };
+  type Res = { dominio: string; etiqueta?: string; producto?: string; nivel: string; titular: string; resumen: string; causas: string[]; bien: number; total: number; comprobaciones: Comp[] };
   const ESTADOS = { ok: 'Bien', aviso: 'Mejorable', fallo: 'Falla', nc: 'Sin comprobar' };
+  const caja = document.querySelector<HTMLElement>('.tv--herramienta');
+  const cfg: { api: string; evento: string; ayuda: string; cargando: string; errorWeb: string; leadUno: string; leadVarios: string; bloques: Record<string, string> } = JSON.parse(document.getElementById('th-config')?.textContent || '{}');
   const ERRORES: Record<string, string> = {
-    web: 'Pega la dirección completa de un producto, por ejemplo tutienda.es/producto/cafetera.',
+    web: cfg.errorWeb,
     no_existe: 'No encontramos esa página. Revisa que esté bien escrita.',
     demasiadas: 'Has hecho muchas comprobaciones seguidas. Espera unos minutos y vuelve a probar.',
   };
-  const AYUDA = 'Copia la dirección del producto que más visitas tiene y menos vende. Gratis y sin dejar tus datos.';
 
   const nodo = <K extends keyof HTMLElementTagNameMap>(t: K, texto = '', clase = '') => {
     const e = document.createElement(t);
@@ -105,7 +119,7 @@ import '../styles/test-herramienta.css';
     return e;
   };
   const pedir = async (datos: Record<string, unknown>) => {
-    const r = await fetch('/api/ficha/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) });
+    const r = await fetch(cfg.api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.ok) throw new Error(j.error || String(r.status));
     return j;
@@ -123,11 +137,10 @@ import '../styles/test-herramienta.css';
   }
   const origen = origenVisita();
 
-  const caja = document.querySelector<HTMLElement>('.tv--ficha');
   if (caja) {
     const $ = <T extends HTMLElement = HTMLElement>(s: string) => caja.querySelector<T>(s)!;
-    const nombres: Record<string, string> = JSON.parse(document.getElementById('tf-bloques-nombres')!.textContent!);
-    const entrada = $<HTMLFormElement>('.tv-entrada'), campo = $<HTMLInputElement>('#tf-web'), estado = $('.tv-estado');
+    const nombres = cfg.bloques;
+    const entrada = $<HTMLFormElement>('.tv-entrada'), campo = $<HTMLInputElement>('#th-web'), estado = $('.tv-estado');
     const resultado = $('.tv-resultado'), lead = $<HTMLFormElement>('.tv-lead');
     let web = '';
 
@@ -142,11 +155,11 @@ import '../styles/test-herramienta.css';
       estado.classList.toggle('mal', !web);
       if (!web) { estado.textContent = ERRORES.web; campo.focus(); return; }
       boton.disabled = true;
-      estado.textContent = 'Abriendo tu ficha y revisándola punto por punto…';
+      estado.textContent = cfg.cargando;
       try {
         const j = await pedir({ accion: 'analizar', web });
         pintar(j.resultado);
-        window.eosEvento?.('test_ficha', { resultado: j.resultado.nivel, bien: j.resultado.bien, pagina: location.pathname });
+        window.eosEvento?.(cfg.evento, { resultado: j.resultado.nivel, bien: j.resultado.bien, pagina: location.pathname });
       } catch (err) {
         const c = (err as Error).message;
         estado.textContent = ERRORES[c] ?? 'No hemos podido hacer el test. Vuelve a intentarlo en un momento.';
@@ -158,7 +171,7 @@ import '../styles/test-herramienta.css';
     if (previa?.trim()) entrada.requestSubmit();
 
     function pintar(r: Res) {
-      $('.tv-dominio').textContent = r.producto ? `${r.producto} · ${r.dominio}` : r.dominio;
+      $('.tv-dominio').textContent = r.producto ? `${r.producto} · ${r.dominio}` : r.etiqueta || r.dominio;
       $('.tv-titular').textContent = r.titular;
       $('.tv-resumen').textContent = r.resumen;
       $('.tv-alba figcaption').replaceChildren(nodo('strong', `${r.bien} de ${r.total}`), 'comprobaciones bien');
@@ -194,7 +207,7 @@ import '../styles/test-herramienta.css';
 
       const n = r.comprobaciones.filter((c) => c.estado === 'fallo' || c.estado === 'aviso').length;
       $('.tv-informe').hidden = n === 0;
-      $('.tv-lead-sub').textContent = n === 1 ? 'Te mandamos el punto que falla explicado paso a paso.' : `Te mandamos los ${n} puntos por mejorar explicados paso a paso y por orden, con ejemplos y el código de datos estructurados listo para completar.`;
+      $('.tv-lead-sub').textContent = n === 1 ? cfg.leadUno : cfg.leadVarios.replace('{n}', String(n));
       lead.hidden = false;
       $('.tv-ok').hidden = true;
       $('.tv-lead-estado').textContent = '';
@@ -222,7 +235,7 @@ import '../styles/test-herramienta.css';
       aviso.textContent = 'Enviando…';
       try {
         const j = await pedir({ ...Object.fromEntries(new FormData(lead)), accion: 'informe', web, consent: true, pagina: location.pathname, origen });
-        window.eosEvento?.('generate_lead', { form_tipo: 'test_ficha', pagina: location.pathname });
+        window.eosEvento?.('generate_lead', { form_tipo: cfg.evento, pagina: location.pathname });
         for (const [id, s] of Object.entries<{ solucion: string; codigo?: string }>(j.soluciones ?? {})) {
           const destino = caja!.querySelector(`.tv-comp[data-id="${id}"] > div`);
           if (!destino) continue;
@@ -246,15 +259,15 @@ import '../styles/test-herramienta.css';
     $('.tv-otra').addEventListener('click', () => {
       resultado.hidden = true;
       entrada.hidden = false;
-      estado.textContent = AYUDA;
+      estado.textContent = cfg.ayuda;
       campo.value = '';
       campo.focus();
     });
   }
 </script>
-<style>
-  .tv .tf-pruebas{counter-reset:p;}
-  .tv .tf-pruebas li{counter-increment:p;display:block;padding-left:34px;position:relative;color:var(--tinta-2);}
-  .tf-pruebas li::before{content:counter(p);position:absolute;left:4px;top:10px;font-family:var(--serif);font-size:1.4rem;line-height:1.2;color:var(--terracota);}
-  .tf-pruebas strong{color:var(--tinta);}
+<style is:global>
+  .tv .tv-pruebas{counter-reset:p;}
+  .tv .tv-pruebas li{counter-increment:p;display:block;padding-left:34px;position:relative;color:var(--tinta-2);}
+  .tv-pruebas li::before{content:counter(p);position:absolute;left:4px;top:10px;font-family:var(--serif);font-size:1.4rem;line-height:1.2;color:var(--terracota);}
+  .tv-pruebas strong{color:var(--tinta);}
 </style>

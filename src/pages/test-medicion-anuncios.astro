@@ -1,0 +1,76 @@
+---
+// Página oculta: se llega desde el CTA de un artículo («herramienta: medicion-anuncios»
+// en su cabecera). Lleva noindex y no está en el menú, el sitemap ni llms.txt.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AuroraFondo from '../components/AuroraFondo.astro';
+import TestHerramienta from '../components/TestHerramienta.astro';
+import Faq from '../components/Faq.astro';
+import { BLOQUES_MEDICION } from '../lib/medicion/analizar';
+import { BASE_URL } from '../lib/seo';
+
+const miramos = [
+  { t: 'Si mides lo que pasa', d: 'Google Analytics 4, etiquetas de Google Ads, Meta, LinkedIn, TikTok o Microsoft Ads, y eventos de conversión. También dentro de tu Google Tag Manager.' },
+  { t: 'Si pides permiso como exige Google', d: 'Banner de cookies y modo de consentimiento v2, obligatorio desde 2024 para medir y hacer remarketing con visitas de Europa.' },
+  { t: 'Si hay contactos que medir', d: 'Formularios, WhatsApp y teléfono que se puedan contar como resultado de tus campañas.' },
+];
+const preguntas = [
+  { p: '¿Qué página debo revisar?', r: 'La página a la que llevan tus anuncios. Si no haces campañas todavía, tu portada.' },
+  { p: '¿Por qué importa el modo de consentimiento v2?', r: 'Desde marzo de 2024 Google lo exige para medir conversiones y crear audiencias con visitas del Espacio Económico Europeo. Sin él, tus campañas pierden datos para optimizar y para volver a impactar a quien ya te visitó.' },
+  { p: '¿El test ve todo lo que tengo configurado?', r: 'No. Lee el código de la página y de tu Google Tag Manager, pero lo que está configurado dentro de Google Analytics o de las plataformas de anuncios no se ve desde fuera. Lo revisamos contigo en el [diagnóstico gratuito](/diagnostico/).' },
+  { p: '¿Guardáis mi web o mis datos?', r: 'Para ver el resultado no pedimos ningún dato. Si quieres el informe con las soluciones, usamos tu nombre y tu correo para enviártelo. Está explicado en la [política de privacidad](/legal/privacidad/).' },
+];
+const schema = {
+  '@context': 'https://schema.org', '@type': 'WebApplication',
+  name: 'Test de medición de anuncios', url: `${BASE_URL}/test-medicion-anuncios/`,
+  applicationCategory: 'BusinessApplication', operatingSystem: 'Web', inLanguage: 'es',
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
+  provider: { '@id': `${BASE_URL}/#organization` },
+};
+---
+<BaseLayout
+  title="Test gratuito: ¿mides lo que te traen tus anuncios? | EOS Studio"
+  description="Escribe tu web y comprueba gratis si mide visitas, contactos y ventas: Google Analytics, píxeles de anuncios, conversiones y el modo de consentimiento v2 de Google."
+  schema={schema}
+  noindex
+>
+  <section class="hero contenedor hero--simple">
+    <AuroraFondo />
+    <div class="hero-texto">
+      <span class="eyebrow"><span class="letra letra--sin">✦</span>Test gratuito</span>
+      <h1>¿Sabes qué te devuelve <em>cada euro en anuncios</em>?</h1>
+      <p class="lead">Escribe la página a la que llevan tus anuncios. Revisamos si mide visitas, contactos y ventas, y si pide permiso como exige Google.</p>
+    </div>
+  </section>
+  <section class="seccion seccion--sin-arriba">
+    <div class="contenedor">
+      <TestHerramienta
+        api="/api/medicion/" evento="test_medicion" nombre="test de medición de anuncios" bloques={BLOQUES_MEDICION}
+        titulo="Revisa tu medición" etiqueta="Dirección de tu web o de la página de tus anuncios" placeholder="tuempresa.es" boton="Revisar mi medición"
+        ayuda="Gratis y sin dejar tus datos. Tarda unos segundos."
+        cargando="Leyendo las etiquetas de tu web y de tu Tag Manager…"
+        errorWeb="Escribe la dirección de tu web, por ejemplo tuempresa.es."
+        leadVarios="Te mandamos los {n} puntos por mejorar explicados paso a paso y por orden, con el código listo para pegar donde hace falta."
+      >
+        <p>Leemos el código de la página y de tu Google Tag Manager, sin ejecutarlo. Lo que está configurado dentro de Google Analytics o de tus plataformas de anuncios no se ve desde fuera. Haz tú estas tres pruebas:</p>
+        <ol class="tv-preguntas tv-pruebas">
+          <li><span><strong>Envíate un contacto.</strong> Rellena tu propio formulario y, al día siguiente, mira si aparece como conversión en Google Analytics y en tus campañas.</span></li>
+          <li><span><strong>Rechaza las cookies.</strong> Entra en tu web en una ventana de incógnito, pulsa «Rechazar» y comprueba con Tag Assistant de Google que las etiquetas respetan tu elección.</span></li>
+          <li><span><strong>Compara cifras.</strong> ¿Los contactos que cuenta Google Ads se parecen a los que te llegan de verdad? Si hay mucha diferencia, algo se cuenta dos veces o no se cuenta.</span></li>
+        </ol>
+        <p><a class="btn btn--linea" href="/diagnostico/">Que lo miréis vosotros, gratis</a></p>
+      </TestHerramienta>
+    </div>
+  </section>
+  <section class="seccion seccion--piedra">
+    <div class="contenedor">
+      <div class="cabecera-seccion"><h2>Qué <em>comprobamos</em></h2></div>
+      <div class="miramos">{miramos.map((m) => <div><h3>{m.t}</h3><p>{m.d}</p></div>)}</div>
+    </div>
+  </section>
+  <Faq titulo="Dudas sobre el test" preguntas={preguntas} letra="✦" />
+</BaseLayout>
+<style>
+  .miramos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 48px;}
+  .miramos div{border-top:1px solid var(--linea-2);padding-top:18px;display:grid;gap:8px;align-content:start;}
+  .miramos p{color:var(--tinta-2);}
+</style>
