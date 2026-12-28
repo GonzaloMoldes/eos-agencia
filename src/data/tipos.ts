@@ -41,6 +41,9 @@ export type Bloque = (
   | { tipo: 'garantias'; titulo: string; intro?: string; puntos: Item[]; nota?: string }
   | { tipo: 'pilares'; titulo: string; intro?: string; items: (Item & { lema: string; puntos: string[] })[] }
   | { tipo: 'logros'; titulo: string; items: Item[]; cta?: string }
+  // Caso real: qué es, qué resuelve (t = problema, d = solución) y una captura.
+  | { tipo: 'caso'; titulo: string; intro: string; imagen: { src: string; alt: string; ancho: number; alto: number }; pie?: string;
+      retos: Item[]; datos?: Item[]; enlace?: { texto: string; href: string } }
   | { tipo: 'formula'; titulo: string; texto: string; formula: string[]; resultado: string; cierre: string; cta?: string }
   | { tipo: 'ayuda'; titulo: string; items: Item[] }
   | { tipo: 'mapa'; titulo: string; intro?: string; cifras: Item[] }

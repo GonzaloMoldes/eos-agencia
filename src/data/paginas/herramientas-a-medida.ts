@@ -42,6 +42,27 @@ export const pagina: PaginaServicio = {
       ],
     },
     {
+      tipo: 'caso',
+      titulo: 'Reelevo: <em>una planta industrial sin papel</em>',
+      intro: 'Nuestro desarrollo más completo. Reelevo es una plataforma web para pymes industriales: el operario escanea un QR pegado en la máquina, sigue el proceso correcto paso a paso en su propio móvil y cada acción queda registrada. Quién, qué, cuándo, en qué máquina y con qué resultado.',
+      imagen: { src: '/casos/reelevo-matriz-polivalencia.jpg', alt: 'Pantalla de Reelevo con la matriz de polivalencia: cobertura de competencias, expertos, operarios autónomos, en formación y huecos detectados.', ancho: 1859, alto: 478 },
+      pie: 'Matriz de polivalencia de Reelevo: el nivel de cada operario en cada proceso, calculado a partir de lo que de verdad ejecuta.',
+      retos: [
+        { t: 'Los procedimientos viven en un papel plastificado o en la cabeza de alguien.', d: 'Procesos digitales con versiones, con texto, fotos y vídeo, accesibles desde el QR de cada máquina y siempre al día.' },
+        { t: 'Nadie sabe qué se hizo en el turno de noche.', d: 'Cada ejecución queda registrada: operario, máquina, duración, unidades, paradas, rechazos y firma.' },
+        { t: 'Cuando se va un operario veterano, se lleva lo que sabe.', d: 'Matriz de polivalencia, certificaciones con caducidad y avisos cuando un turno se queda sin nadie que sepa hacer un proceso.' },
+        { t: 'Los operarios no tienen ordenador ni correo, ni quieren otra aplicación.', d: 'Entran con el QR y un código personal: sin cuentas, sin contraseñas y sin instalar nada.' },
+        { t: 'Un cliente reclama un lote y hay que reconstruir a mano qué pasó.', d: 'Trazabilidad por pieza y lote, con informe en PDF en un minuto.' },
+        { t: 'La dirección decide sin datos fiables.', d: 'OEE, productividad e informes automáticos por correo, calculados con lo que se ejecuta en planta, no con estimaciones.' },
+      ],
+      datos: [
+        { t: '4 portales', d: 'Empresa, supervisor, operario y acceso por QR en la máquina.' },
+        { t: '3 idiomas', d: 'Español, inglés y portugués, también en los procesos.' },
+        { t: 'Conectada', d: 'Con SAP, Holded, Factorial, Power BI, Teams y WhatsApp, y con API propia.' },
+      ],
+      enlace: { texto: 'Conocer Reelevo', href: 'https://www.gmvsolutions.es/' },
+    },
+    {
       tipo: 'paraQuien',
       titulo: 'Para empresas que quieren <em>trabajar con menos fricción</em>',
       intro: 'Encaja contigo si:',

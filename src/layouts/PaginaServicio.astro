@@ -24,7 +24,7 @@ const ETIQUETAS: Record<string, string> = {
   problema: 'El problema', enfoque: 'El enfoque', paraQuien: 'Para quién', zona: 'Dónde trabajamos',
   planes: 'Planes', extras: 'Servicios puntuales', proceso: 'Método', beneficios: 'Lo que ganas',
   garantias: 'Transparencia', pilares: 'Cómo trabajamos', logros: 'Qué conseguimos', formula: 'Por qué EOS',
-  ayuda: 'En qué te ayudamos', mapa: 'Dónde estamos', cta: 'Hablemos',
+  ayuda: 'En qué te ayudamos', mapa: 'Dónde estamos', caso: 'Caso real', cta: 'Hablemos',
 };
 const ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
@@ -192,6 +192,21 @@ import MapaPuntos from '../components/MapaPuntos.astro';
           </div>
         </div></section>
       );
+      case 'caso': return (
+        <section class="seccion"><div class="contenedor">
+          {cab()}
+          <figure class="caso-img aparece">
+            <img src={b.imagen.src} alt={b.imagen.alt} width={b.imagen.ancho} height={b.imagen.alto} loading="lazy" decoding="async" />
+            {b.pie && <figcaption>{b.pie}</figcaption>}
+          </figure>
+          <div class="caso-retos aparece">
+            <div class="caso-retos-cab"><span>El problema</span><span>Cómo lo resuelve</span></div>
+            {b.retos.map((r) => <div class="caso-reto"><p class="caso-antes" set:html={md(r.t)} /><p class="caso-despues" set:html={md(r.d)} /></div>)}
+          </div>
+          {b.datos && <dl class="caso-datos aparece">{b.datos.map((x) => <div><dt>{x.t}</dt><dd set:html={md(x.d)} /></div>)}</dl>}
+          {b.enlace && <p class="caso-enlace"><a class="btn btn--linea" href={b.enlace.href} target="_blank" rel="noopener">{b.enlace.texto} <span class="flecha">↗</span></a></p>}
+        </div></section>
+      );
       case 'logros': return (
         <section class="seccion seccion--noche"><div class="contenedor">
           {cab(true)}
@@ -251,6 +266,20 @@ import MapaPuntos from '../components/MapaPuntos.astro';
   .dos-col{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start;}
   .dos-col .cabecera-seccion{margin-bottom:0;position:sticky;top:110px;}
   .mapa-col{align-items:center;}
+  .caso-img{margin:0 0 40px;border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);background:#111;}
+  .caso-img img{display:block;width:100%;height:auto;}
+  .caso-img figcaption{padding:12px 18px;font-size:.88rem;color:var(--tinta-2);background:var(--papel);}
+  .caso-retos{display:grid;border-top:1px solid var(--linea-2);}
+  .caso-retos-cab,.caso-reto{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px 40px;padding:16px 0;border-bottom:1px solid var(--linea);}
+  .caso-retos-cab span{font-family:var(--etiqueta);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--aurora-ink);}
+  .caso-reto p{margin:0;}
+  .caso-antes{color:var(--tinta);font-weight:500;}
+  .caso-despues{color:var(--tinta-2);}
+  .caso-datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px 40px;margin:40px 0 0;}
+  .caso-datos dt{font-family:var(--serif);font-size:2.2rem;line-height:1.1;color:var(--tinta);}
+  .caso-datos dd{margin:4px 0 0;color:var(--tinta-2);}
+  .caso-enlace{margin:36px 0 0;}
+  @media (max-width:700px){ .caso-retos-cab{display:none;} .caso-reto{grid-template-columns:1fr;gap:6px;} }
   .mapa-col .cabecera-seccion{position:static;}
   .mapa-cifras{display:grid;gap:14px;margin-top:28px;}
   .mapa-cifras div{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:baseline;padding-top:14px;border-top:1px solid var(--linea);}
