@@ -60,7 +60,7 @@ export const pagina: PaginaServicio = {
         { t: '3 idiomas', d: 'Español, inglés y portugués, también en los procesos.' },
         { t: 'Conectada', d: 'Con SAP, Holded, Factorial, Power BI, Teams y WhatsApp, y con API propia.' },
       ],
-      enlace: { texto: 'Conocer Reelevo', href: 'https://www.gmvsolutions.es/' },
+      enlace: { texto: 'Conocer Reelevo', href: 'https://app.gmvsolutions.es/' },
     },
     {
       tipo: 'paraQuien',
